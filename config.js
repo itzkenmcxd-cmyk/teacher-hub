@@ -1,3 +1,3 @@
 // Chỉ điền Project URL và Publishable/anon key. KHÔNG BAO GIỜ điền service_role hoặc secret key.
-export const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
-export const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY';
+export const SUPABASE_URL = https://silbhgjfuoelvzwdujti.supabase.co
+export const SUPABASE_ANON_KEY = sb_publishable_sbMJ3Oc9I1Z6zdfpLwpvKA_Kh9dT-Qf
