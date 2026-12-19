@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18">
+<title>Teacher Hub — Admin Control Center</title>
+<style>
+:root{color-scheme:dark;--bg:#090b18;--panel:#11162a;--panel2:#171d35;--line:#29304b;--text:#eef0ff;--muted:#9ba5c4;--purple:#9874ff;--blue:#4b9cff;--green:#39d6a0;--red:#ff6b82;--yellow:#ffc96b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#252052 0,transparent 32%),radial-gradient(circle at 100% 30%,#10264b 0,transparent 30%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);background:#0c1020dd;padding:22px 15px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 9px 25px}.brandmark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#9a72ff,#3b9bff);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 30px #7656ff55}.brand strong{display:block;font-size:15px;letter-spacing:.5px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.7px}
+.navlabel{color:#6f7a9d;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:12px 11px 7px}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;color:#aeb7d2;background:transparent;text-align:left;padding:11px 12px;border-radius:11px;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#7c5bff28,#358dff17);border-color:#7665c94d;color:white}.nav .ico{width:20px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px 0}.userline{color:var(--muted);font-size:12px;overflow-wrap:anywhere;margin-bottom:10px}
+.main{min-width:0;padding:25px clamp(16px,3vw,40px) 50px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.eyebrow{color:#a99aff;text-transform:uppercase;letter-spacing:1.8px;font-size:10px;font-weight:800}.topbar h1{font-size:clamp(23px,3vw,31px);margin:3px 0 0;letter-spacing:-.8px}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid #315c55;background:#15352f;color:#76e8c0;border-radius:30px;padding:7px 11px;font-size:11px}.btn{border:1px solid var(--line);background:#1a213b;color:var(--text);border-radius:10px;padding:9px 13px;font-weight:650}.btn:hover{border-color:#7665c9;background:#252b4a}.btn.primary{background:linear-gradient(110deg,#7857ef,#397fe8);border:0}.btn.danger{color:#ff9aaa;border-color:#693445;background:#301c2a}.btn.small{padding:6px 9px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.page{display:none}.page.active{display:block}.pagehead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.pagehead h2{font-size:20px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat{padding:17px;border:1px solid var(--line);background:linear-gradient(145deg,#171d35ed,#101529ed);border-radius:15px;min-width:0}.stat .label{color:var(--muted);font-size:12px}.stat .num{font-size:28px;font-weight:800;letter-spacing:-1px;margin:8px 0 2px}.stat .foot{font-size:11px;color:#8490b2}.staticon{float:right;width:34px;height:34px;border-radius:10px;background:#7660ff24;display:grid;place-items:center;color:#b9a8ff}
+.panel{border:1px solid var(--line);background:#11172bdc;border-radius:15px;padding:17px;margin-top:16px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.panel h3{font-size:14px;margin:0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.field{background:#0b1021;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 11px;outline:none;min-width:145px}.field:focus{border-color:#8c72ff}.field.search{flex:1;min-width:200px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #252c45;vertical-align:middle}th{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8792b4;background:#151b30;white-space:nowrap}td{font-size:12px;color:#dce1f7}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.status{display:inline-block;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:750;background:#252d47;color:#cbd2ef}.status.published,.status.resolved{background:#12372f;color:#78e6bd}.status.hidden{background:#3a2531;color:#ff9aae}.status.pending,.status.open{background:#40351f;color:#ffd58a}.actions{display:flex;gap:6px;flex-wrap:wrap}
+.notice{padding:12px 14px;border:1px solid #5d4a2d;background:#2c2519;color:#ffdda0;border-radius:10px;font-size:12px;margin:12px 0}.empty{padding:28px;text-align:center;color:var(--muted)}.error{color:#ff9aaa}.success{color:#77e6bd}.loading{color:#aab4d2;padding:18px;text-align:center}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.activity{display:grid;gap:10px}.activity div{padding:10px;border-bottom:1px solid var(--line);font-size:12px}.activity div:last-child{border:0}.barrow{display:grid;grid-template-columns:100px 1fr 35px;gap:10px;align-items:center;margin:12px 0;font-size:11px;color:var(--muted)}.bar{height:8px;background:#252d49;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#916aff,#4c9bff);border-radius:20px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:20;background:#202943;border:1px solid #465477;border-radius:12px;padding:12px 16px;box-shadow:0 12px 40px #0008;max-width:min(420px,calc(100vw - 30px));display:none}.toast.show{display:block}.mobilebar{display:none}
+.loginbox{max-width:460px;margin:10vh auto;padding:28px;border:1px solid var(--line);border-radius:18px;background:#11172bf2}.loginbox h1{margin:0 0 6px}.loginbox p{color:var(--muted);font-size:13px}.loginbox .field{width:100%;margin:7px 0}.loginbox .btn{width:100%;margin-top:12px}.denied{max-width:560px;margin:12vh auto;text-align:center;padding:30px}.denied h2{font-size:24px}.denied p{color:var(--muted)}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:720px){.shell{display:block}.sidebar{position:fixed;left:-270px;top:0;width:250px;transition:left .22s;box-shadow:20px 0 50px #0008}.sidebar.open{left:0}.mobilebar{display:flex;align-items:center;gap:12px;margin-bottom:18px}.main{padding:15px}.topbar{align-items:flex-start}.topright .pill{display:none}.grid{gap:9px}.stat{padding:13px}.stat .num{font-size:23px}.pagehead{align-items:flex-start;flex-direction:column}.panel{padding:12px}.toolbar .field{flex:1;min-width:130px}}
+</style>
+</head>
+<body>
+<div id="loginView" class="loginbox hidden">
+  <div class="brand" style="padding:0 0 16px"><div class="brandmark">T</div><div><strong>TEACHER HUB</strong><small>ADMIN CONTROL CENTER</small></div></div>
+  <h1>Đăng nhập quản trị</h1><p>Dùng tài khoản Teacher Hub có quyền admin.</p>
+  <form id="loginForm"><input class="field" id="email" type="email" placeholder="Email" autocomplete="username" required><input class="field" id="password" type="password" placeholder="Mật khẩu" autocomplete="current-password" required><button class="btn primary" type="submit">Đăng nhập</button></form>
+  <div id="loginMessage" class="sub" role="status"></div>
+</div>
+<div id="deniedView" class="denied hidden"><div class="brand" style="justify-content:center"><div class="brandmark">T</div><div style="text-align:left"><strong>TEACHER HUB</strong><small>ADMIN CONTROL CENTER</small></div></div><h2>Không có quyền truy cập</h2><p>Tài khoản hiện tại không có vai trò admin hoặc không thể xác minh hồ sơ quản trị.</p><button class="btn" id="deniedLogout">Đăng xuất</button><a href="./" class="btn" style="text-decoration:none">Về trang chủ</a></div>
+<div id="app" class="shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brandmark">T</div><div><strong>TEACHER HUB</strong><small>ADMIN CONTROL CENTER</small></div></div>
+    <div class="navlabel">WORKSPACE</div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard"><span class="ico">▦</span> Tổng quan</button>
+      <button data-page="documents"><span class="ico">▤</span> Quản lý tài liệu</button>
+      <button data-page="users"><span class="ico">♙</span> Thành viên</button>
+      <button data-page="comments"><span class="ico">▱</span> Bình luận</button>
+      <button data-page="reports"><span class="ico">⚑</span> Báo cáo</button>
+      <button data-page="system"><span class="ico">◉</span> Giám sát hệ thống</button>
+    </nav>
+    <div class="sidebottom"><div class="userline" id="adminLabel">Đang xác thực...</div><button class="btn" id="logoutBtn" style="width:100%">Đăng xuất</button></div>
+  </aside>
+  <main class="main">
+    <div class="mobilebar"><button class="btn" id="menuBtn">☰</button><b>TEACHER HUB ADMIN</b></div>
+    <header class="topbar"><div><div class="eyebrow">ADMINISTRATION / OVERVIEW</div><h1 id="pageTitle">Tổng quan hệ thống</h1></div><div class="topright"><span class="pill">● ADMIN SESSION</span><button class="btn" id="refreshBtn">↻ Làm mới</button></div></header>
+    <section class="page active" id="page-dashboard">
+      <div class="pagehead"><div><h2>Xin chào, quản trị viên</h2><div class="sub">Số liệu được truy vấn trực tiếp từ Supabase.</div></div></div>
+      <div class="grid">
+        <div class="stat"><span class="staticon">▤</span><div class="label">Tổng tài liệu</div><div class="num" id="sDocs">—</div><div class="foot">Tất cả trạng thái</div></div>
+        <div class="stat"><span class="staticon">♙</span><div class="label">Thành viên</div><div class="num" id="sUsers">—</div><div class="foot">Hồ sơ truy cập được</div></div>
+        <div class="stat"><span class="staticon">↓</span><div class="label">Tổng lượt tải</div><div class="num" id="sDownloads">—</div><div class="foot">Cộng từ trường downloads</div></div>
+        <div class="stat"><span class="staticon">⚑</span><div class="label">Báo cáo đang mở</div><div class="num" id="sReports">—</div><div class="foot">Trạng thái open</div></div>
+      </div>
+      <div class="two">
+        <div class="panel"><div class="panelhead"><h3>Phân bố tài liệu</h3><span class="muted" id="statsUpdated">—</span></div><div id="docBars"><div class="loading">Đang tải thống kê...</div></div></div>
+        <div class="panel"><div class="panelhead"><h3>Hoạt động gần đây</h3></div><div class="activity" id="recentActivity"><div class="muted">Đang tải...</div></div></div>
+      </div>
+      <div class="notice">Một số số liệu có thể hiển thị “Không có quyền” nếu chính sách RLS hiện tại không cho phép tài khoản đọc toàn bộ bảng. Trang này không tự tắt RLS.</div>
+    </section>
+    <section class="page" id="page-documents">
+      <div class="pagehead"><div><h2>Quản lý tài liệu</h2><div class="sub">Duyệt và quản lý các bản ghi trong documents.</div></div></div>
+      <div class="toolbar"><input class="field search" id="docSearch" placeholder="Tìm theo tiêu đề..."><select class="field" id="docStatus"><option value="">Tất cả trạng thái</option><option>published</option><option>hidden</option><option>pending</option></select><button class="btn" id="docReload">Tải lại</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Tài liệu</th><th>Môn / Khối</th><th>Người đăng</th><th>Trạng thái</th><th>Lượt tải</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead><tbody id="docsBody"><tr><td colspan="7" class="loading">Đang tải...</td></tr></tbody></table></div><div class="sub" id="docsInfo"></div>
+    </section>
+    <section class="page" id="page-users">
+      <div class="pagehead"><div><h2>Quản lý thành viên</h2><div class="sub">Thông tin hồ sơ từ bảng profiles. Không thao tác mật khẩu/Auth tại frontend.</div></div></div>
+      <div class="toolbar"><input class="field search" id="userSearch" placeholder="Tìm tên hoặc ID..."><button class="btn" id="userReload">Tải lại</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Thành viên</th><th>User ID</th><th>Vai trò</th><th>Số tài liệu</th></tr></thead><tbody id="usersBody"><tr><td colspan="4" class="loading">Đang tải...</td></tr></tbody></table></div>
+    </section>
+    <section class="page" id="page-comments">
+      <div class="pagehead"><div><h2>Quản lý bình luận</h2><div class="sub">Xem và kiểm duyệt bình luận nếu RLS cho phép.</div></div></div>
+      <div class="toolbar"><input class="field search" id="commentSearch" placeholder="Tìm nội dung bình luận..."><button class="btn" id="commentReload">Tải lại</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Nội dung</th><th>Người dùng</th><th>Tài liệu</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead><tbody id="commentsBody"><tr><td colspan="5" class="loading">Đang tải...</td></tr></tbody></table></div>
+    </section>
+    <section class="page" id="page-reports">
+      <div class="pagehead"><div><h2>Trung tâm báo cáo</h2><div class="sub">Theo dõi báo cáo do thành viên gửi.</div></div></div>
+      <div class="toolbar"><input class="field search" id="reportSearch" placeholder="Tìm lý do báo cáo..."><select class="field" id="reportStatus"><option value="">Tất cả trạng thái</option><option value="open">Đang mở</option><option value="resolved">Đã xử lý</option></select><button class="btn" id="reportReload">Tải lại</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Lý do</th><th>Người gửi</th><th>Tài liệu</th><th>Trạng thái</th><th>Ngày gửi</th><th>Thao tác</th></tr></thead><tbody id="reportsBody"><tr><td colspan="6" class="loading">Đang tải...</td></tr></tbody></table></div>
+    </section>
+    <section class="page" id="page-system">
+      <div class="pagehead"><div><h2>Giám sát hệ thống</h2><div class="sub">Kiểm tra khả năng truy cập các bảng và dịch vụ Supabase.</div></div><button class="btn" id="systemCheck">Chạy kiểm tra</button></div>
+      <div class="panel"><div class="panelhead"><h3>Trạng thái dịch vụ</h3><span class="muted" id="systemTime">Chưa kiểm tra</span></div><div id="systemResults"><div class="muted">Nhấn “Chạy kiểm tra” để kiểm tra kết nối.</div></div></div>
+      <div class="notice">Đây là kiểm tra truy vấn bằng phiên admin hiện tại, không phải giám sát máy chủ hoặc uptime độc lập. Nhật ký thao tác chỉ hiển thị khi hệ thống có bảng audit log phù hợp.</div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+
+const $ = id => document.getElementById(id);
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession:true, autoRefreshToken:true, detectSessionInUrl:true }
+});
+let adminUser = null, profiles = [], documents = [], comments = [], reports = [];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date = v => v ? new Date(v).toLocaleString('vi-VN') : '—';
+const number = v => Number(v || 0).toLocaleString('vi-VN');
+const toast = (msg, bad=false) => { const el=$('toast'); el.textContent=msg; el.style.borderColor=bad?'#9c4056':'#465477'; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),3500); };
+const errText = e => e?.message || 'Lỗi không xác định';
+function showOnly(id){['loginView','deniedView','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function statusTag(s){return `<span class="status ${esc(s)}">${esc(s||'unknown')}</span>`;}
+function setPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+  const titles={dashboard:'Tổng quan hệ thống',documents:'Quản lý tài liệu',users:'Quản lý thành viên',comments:'Quản lý bình luận',reports:'Quản lý báo cáo',system:'Giám sát hệ thống'};
+  $('pageTitle').textContent=titles[name]||'Admin';
+  $('sidebar').classList.remove('open');
+  if(name==='documents') loadDocuments();
+  if(name==='users') loadUsers();
+  if(name==='comments') loadComments();
+  if(name==='reports') loadReports();
+  if(name==='system') checkSystem();
+}
+async function requireAdmin(){
+  const {data:{session},error}=await supabase.auth.getSession();
+  if(error) throw error;
+  if(!session?.user){showOnly('loginView');return false;}
+  adminUser=session.user;
+  const {data:profile,error:profileError}=await supabase.from('profiles').select('id,full_name,role').eq('id',adminUser.id).maybeSingle();
+  if(profileError || profile?.role!=='admin'){showOnly('deniedView');return false;}
+  $('adminLabel').textContent=(profile.full_name||adminUser.email||'Admin')+' · ADMIN';
+  showOnly('app');
+  return true;
+}
+async function countQuery(table, filters=[]){
+  let q=supabase.from(table).select('*',{count:'exact',head:true});
+  for(const f of filters) q=q.eq(f[0],f[1]);
+  const r=await q;
+  if(r.error) return {value:null,error:r.error.message};
+  return {value:r.count??0,error:null};
+}
+async function loadDashboard(){
+  const [all,users,pub,hidden,pending,com,openReports,downloadsRes]=await Promise.all([
+    countQuery('documents'),countQuery('profiles'),countQuery('documents',[['status','published']]),countQuery('documents',[['status','hidden']]),countQuery('documents',[['status','pending']]),countQuery('comments'),countQuery('reports',[['status','open']]),
+    supabase.from('documents').select('downloads').limit(10000)
+  ]);
+  $('sDocs').textContent=all.error?'Không có quyền':number(all.value);
+  $('sUsers').textContent=users.error?'Không có quyền':number(users.value);
+  $('sReports').textContent=openReports.error?'Không có quyền':number(openReports.value);
+  const totalDownloads=downloadsRes.error?null:(downloadsRes.data||[]).reduce((n,d)=>n+(Number(d.downloads)||0),0);
+  $('sDownloads').textContent=totalDownloads===null?'Không có quyền':number(totalDownloads);
+  const values=[['Đã xuất bản',pub],['Đang ẩn',hidden],['Chờ duyệt',pending]];
+  const max=Math.max(1,...values.map(x=>x[1].value||0));
+  $('docBars').innerHTML=values.map(([label,r])=>`<div class="barrow"><span>${label}</span><div class="bar"><i style="width:${r.error?0:Math.round((r.value/max)*100)}%"></i></div><b>${r.error?'—':number(r.value)}</b></div>`).join('')+
+    `<div class="sub">Bình luận: ${com.error?'Không có quyền':number(com.value)} · Báo cáo mở: ${openReports.error?'Không có quyền':number(openReports.value)}</div>`;
+  $('recentActivity').innerHTML=`<div><b>${all.error?'—':number(all.value)}</b> tài liệu trong bảng documents</div><div><b>${users.error?'—':number(users.value)}</b> hồ sơ thành viên truy cập được</div><div><b>${com.error?'—':number(com.value)}</b> bình luận truy cập được</div><div><b>${openReports.error?'—':number(openReports.value)}</b> báo cáo đang mở</div>`;
+  $('statsUpdated').textContent='Cập nhật '+new Date().toLocaleTimeString('vi-VN');
+}
+async function loadDocuments(){
+  $('docsBody').innerHTML='<tr><td colspan="7" class="loading">Đang tải tài liệu...</td></tr>';
+  let q=supabase.from('documents').select('id,title,subject,grade,user_id,status,downloads,created_at,file_url,storage_path,file_name').order('created_at',{ascending:false}).limit(300);
+  const st=$('docStatus').value;if(st)q=q.eq('status',st);
+  const {data,error}=await q;
+  if(error){$('docsBody').innerHTML=`<tr><td colspan="7" class="error">${esc(errText(error))}</td></tr>`;return;}
+  documents=data||[];renderDocuments();
+}
+function renderDocuments(){
+  const term=$('docSearch').value.trim().toLowerCase();
+  const rows=documents.filter(d=>(d.title||'').toLowerCase().includes(term));
+  $('docsInfo').textContent=`Hiển thị ${rows.length} / ${documents.length} bản ghi gần nhất (tối đa 300).`;
+  $('docsBody').innerHTML=rows.length?rows.map(d=>`<tr><td><b>${esc(d.title)}</b><div class="muted">${esc(d.file_name||'')}</div></td><td>${esc(d.subject||'—')} / ${esc(d.grade||'—')}</td><td class="muted">${esc(d.user_id||'—').slice(0,12)}…</td><td>${statusTag(d.status)}</td><td>${number(d.downloads)}</td><td>${date(d.created_at)}</td><td><div class="actions"><button class="btn small" data-doc-action="toggle" data-id="${esc(d.id)}">${d.status==='hidden'?'Hiện lại':'Ẩn'}</button><a class="btn small" href="${esc(d.file_url||'#')}" target="_blank" rel="noopener">Mở file</a><button class="btn small danger" data-doc-action="delete" data-id="${esc(d.id)}">Xóa</button></div></td></tr>`).join(''):'<tr><td colspan="7" class="empty">Không có tài liệu phù hợp.</td></tr>';
+}
+async function docAction(action,id){
+  const doc=documents.find(d=>d.id===id);if(!doc)return;
+  if(action==='delete'){
+    if(!confirm(`Xóa tài liệu "${doc.title}"? Thao tác này không thể hoàn tác.`))return;
+    const {error}=await supabase.from('documents').delete().eq('id',id);
+    if(error){toast('Không xóa được: '+errText(error),true);return;}
+    if(doc.storage_path){
+      const {error:storageError}=await supabase.storage.from('teacher-documents').remove([doc.storage_path]);
+      if(storageError)toast('Đã xóa bản ghi nhưng chưa xóa được file Storage: '+errText(storageError),true);
+      else toast('Đã xóa tài liệu và file.');
+    }else toast('Đã xóa bản ghi tài liệu.');
+  }else{
+    const next=doc.status==='hidden'?'published':'hidden';
+    const {error}=await supabase.from('documents').update({status:next}).eq('id',id);
+    if(error){toast('Không cập nhật được: '+errText(error),true);return;}
+    toast('Đã cập nhật trạng thái thành '+next+'.');
+  }
+  await loadDocuments();await loadDashboard();
+}
+async function loadUsers(){
+  $('usersBody').innerHTML='<tr><td colspan="4" class="loading">Đang tải...</td></tr>';
+  const [p,d]=await Promise.all([
+    supabase.from('profiles').select('id,full_name,avatar_url,role').order('full_name').limit(500),
+    supabase.from('documents').select('user_id').limit(10000)
+  ]);
+  if(p.error){$('usersBody').innerHTML=`<tr><td colspan="4" class="error">${esc(errText(p.error))}</td></tr>`;return;}
+  profiles=p.data||[];
+  const counts={};(d.data||[]).forEach(x=>counts[x.user_id]=(counts[x.user_id]||0)+1);
+  const term=$('userSearch').value.trim().toLowerCase();
+  const rows=profiles.filter(x=>(x.full_name||'').toLowerCase().includes(term)||x.id.toLowerCase().includes(term));
+  $('usersBody').innerHTML=rows.length?rows.map(p=>`<tr><td><b>${esc(p.full_name||'Chưa đặt tên')}</b></td><td class="muted">${esc(p.id)}</td><td>${statusTag(p.role||'user')}</td><td>${d.error?'—':number(counts[p.id]||0)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Không tìm thấy thành viên.</td></tr>';
+  if(d.error)toast('Không đọc được danh sách tài liệu để tính số bài đăng: '+errText(d.error),true);
+}
+async function loadComments(){
+  $('commentsBody').innerHTML='<tr><td colspan="5" class="loading">Đang tải...</td></tr>';
+  const {data,error}=await supabase.from('comments').select('id,content,user_id,document_id,created_at').order('created_at',{ascending:false}).limit(300);
+  if(error){$('commentsBody').innerHTML=`<tr><td colspan="5" class="error">${esc(errText(error))}</td></tr>`;return;}
+  comments=data||[];
+  const term=$('commentSearch').value.trim().toLowerCase();
+  const rows=comments.filter(c=>(c.content||'').toLowerCase().includes(term));
+  $('commentsBody').innerHTML=rows.length?rows.map(c=>`<tr><td>${esc(c.content)}</td><td class="muted">${esc(c.user_id).slice(0,14)}…</td><td class="muted">${esc(c.document_id).slice(0,14)}…</td><td>${date(c.created_at)}</td><td><button class="btn small danger" data-comment-delete="${esc(c.id)}">Xóa</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Không có bình luận.</td></tr>';
+}
+async function loadReports(){
+  $('reportsBody').innerHTML='<tr><td colspan="6" class="loading">Đang tải...</td></tr>';
+  let q=supabase.from('reports').select('id,document_id,user_id,reason,status,created_at').order('created_at',{ascending:false}).limit(300);
+  const st=$('reportStatus').value;if(st)q=q.eq('status',st);
+  const {data,error}=await q;
+  if(error){$('reportsBody').innerHTML=`<tr><td colspan="6" class="error">${esc(errText(error))}</td></tr>`;return;}
+  reports=data||[];
+  const term=$('reportSearch').value.trim().toLowerCase();
+  const rows=reports.filter(r=>(r.reason||'').toLowerCase().includes(term));
+  $('reportsBody').innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r.reason)}</td><td class="muted">${esc(r.user_id).slice(0,14)}…</td><td class="muted">${esc(r.document_id).slice(0,14)}…</td><td>${statusTag(r.status)}</td><td>${date(r.created_at)}</td><td><button class="btn small" data-report-id="${esc(r.id)}" data-next="${r.status==='resolved'?'open':'resolved'}">${r.status==='resolved'?'Mở lại':'Đánh dấu xử lý'}</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Không có báo cáo.</td></tr>';
+}
+async function checkSystem(){
+  const targets=['profiles','documents','comments','reports','favorites'];
+  $('systemResults').innerHTML='<div class="loading">Đang kiểm tra...</div>';
+  const results=await Promise.all(targets.map(async t=>{
+    const {error}=await supabase.from(t).select('*',{count:'exact',head:true});
+    return {table:t,ok:!error,message:error?errText(error):'Truy vấn thành công'};
+  }));
+  $('systemResults').innerHTML=results.map(r=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:11px;border-bottom:1px solid var(--line)"><b>${esc(r.table)}</b><span class="${r.ok?'success':'error'}">${r.ok?'● OK':'● Lỗi'} — ${esc(r.message)}</span></div>`).join('');
+  $('systemTime').textContent='Kiểm tra lúc '+new Date().toLocaleTimeString('vi-VN');
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginMessage').textContent='Đang đăng nhập...';
+  const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  if(error){$('loginMessage').textContent=errText(error);return;}
+  $('loginMessage').textContent='Đăng nhập thành công. Đang kiểm tra quyền...';
+  const ok=await requireAdmin();if(ok){$('loginForm').reset();await loadDashboard();}
+});
+async function logout(){await supabase.auth.signOut();adminUser=null;showOnly('loginView');}
+$('logoutBtn').onclick=logout;$('deniedLogout').onclick=logout;
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+$('refreshBtn').onclick=async()=>{await loadDashboard();const active=document.querySelector('.page.active')?.id.replace('page-','');if(active&&active!=='dashboard')setPage(active);toast('Đã làm mới dữ liệu.');};
+$('docReload').onclick=loadDocuments;$('docStatus').onchange=loadDocuments;$('docSearch').oninput=renderDocuments;
+$('docsBody').onclick=e=>{const b=e.target.closest('[data-doc-action]');if(b)docAction(b.dataset.docAction,b.dataset.id);};
+$('userReload').onclick=loadUsers;$('userSearch').oninput=loadUsers;
+$('commentReload').onclick=loadComments;$('commentSearch').oninput=loadComments;
+$('commentsBody').onclick=async e=>{const b=e.target.closest('[data-comment-delete]');if(!b)return;if(!confirm('Bạn chắc chắn muốn xóa bình luận này?'))return;const {error}=await supabase.from('comments').delete().eq('id',b.dataset.commentDelete);if(error)toast('Không xóa được: '+errText(error),true);else{toast('Đã xóa bình luận.');loadComments();loadDashboard();}};
+$('reportReload').onclick=loadReports;$('reportStatus').onchange=loadReports;$('reportSearch').oninput=loadReports;
+$('reportsBody').onclick=async e=>{const b=e.target.closest('[data-report-id]');if(!b)return;const {error}=await supabase.from('reports').update({status:b.dataset.next}).eq('id',b.dataset.reportId);if(error)toast('Không cập nhật được: '+errText(error),true);else{toast('Đã cập nhật báo cáo.');loadReports();loadDashboard();}};
+$('systemCheck').onclick=checkSystem;
+supabase.auth.onAuthStateChange(async(_event,session)=>{
+  if(!session){adminUser=null;showOnly('loginView');return;}
+  // Tránh chạy đồng thời với lần đăng nhập khởi tạo.
+  const ok=await requireAdmin();if(ok)loadDashboard();
+});
+(async()=>{
+  if(!SUPABASE_URL||!SUPABASE_ANON_KEY){$('loginMessage').textContent='Thiếu cấu hình Supabase trong config.js.';showOnly('loginView');return;}
+  try{const ok=await requireAdmin();if(ok)await loadDashboard();}
+  catch(e){showOnly('loginView');$('loginMessage').textContent=errText(e);}
+})();
+</script>
+</body>
+</html>
