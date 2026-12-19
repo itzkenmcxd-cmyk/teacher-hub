@@ -1,42 +1,334 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090b18" />
-  <meta name="description" content="Teacher Hub - Nền tảng chia sẻ tài liệu giáo dục." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b18">
+  <meta name="description" content="Teacher Hub - Nền tảng chia sẻ tài liệu giáo dục.">
   <title>Teacher Hub — Kho tài liệu giáo dục</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
   <header class="topbar">
-    <a class="brand" href="#home"><span class="brand-mark">T</span><span>TEACHER<span class="brand-accent">HUB</span><small>CHIA SẺ TRI THỨC · KẾT NỐI GIÁO VIÊN</small></span></a>
-    <nav class="nav"><a href="#home">Trang chủ</a><a href="#library">Kho tài liệu</a><a href="#upload">Đóng góp</a></nav>
-    <div class="top-actions"><span id="userLabel" class="user-label"></span><button class="btn btn-ghost" id="loginOpen">Đăng nhập</button><button class="btn btn-primary" id="signupOpen">Tham gia ngay</button><button class="btn btn-ghost hidden" id="logoutBtn">Đăng xuất</button></div>
-    <button class="mobile-menu" id="mobileMenu" aria-label="Mở menu">☰</button>
+    <a href="#" class="brand">
+      <span class="brand-mark">T</span>
+      <span>TEACHER <span class="brand-accent">HUB</span>
+        <small>EDUCATION COMMUNITY</small>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <a href="#home">Trang chủ</a>
+      <a href="#documents">Kho tài liệu</a>
+      <a href="#upload">Đóng góp</a>
+    </nav>
+
+    <div class="top-actions">
+      <span class="user-label" id="userLabel"></span>
+      <button class="btn btn-ghost" id="loginOpen">Đăng nhập</button>
+      <button class="btn btn-primary" id="signupOpen">Đăng ký</button>
+      <button class="btn btn-ghost hidden" id="logoutBtn">Đăng xuất</button>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Mở menu">☰</button>
+    </div>
   </header>
-  <main id="home">
-    <section class="hero wrap">
-      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> CỘNG ĐỒNG GIÁO DỤC MỞ</div><h1>Chia sẻ tài liệu.<br><span>Lan tỏa tri thức.</span></h1><p>Không gian kết nối giáo viên, nơi tài liệu giảng dạy chất lượng được tìm thấy, chia sẻ và phát triển mỗi ngày.</p><div class="hero-actions"><a class="btn btn-primary btn-large" href="#library">Khám phá tài liệu <span>↗</span></a><a class="btn btn-ghost btn-large" href="#upload">Đóng góp tài liệu</a></div><div class="hero-note"><span>✦</span> Cùng xây dựng thư viện giáo dục hữu ích cho mọi người</div></div>
-      <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="glass-panel panel-main"><div class="panel-top"><span class="dot dot-purple"></span><span class="dot dot-blue"></span><span class="dot dot-cyan"></span><span class="panel-tag">TEACHER SPACE</span></div><div class="book-icon">▤</div><div class="panel-title">Kho tri thức<br><b>không giới hạn</b></div><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="panel-foot"><span>LEARN · SHARE · GROW</span><span>✧</span></div></div><div class="float-card float-card-one">📚 <b>Tài liệu mới</b><small>Cập nhật mỗi ngày</small></div><div class="float-card float-card-two">✦ <b>Cộng đồng</b><small>Cùng nhau tiến bộ</small></div></div>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> NỀN TẢNG HỌC LIỆU GIÁO DỤC</div>
+
+        <h1>Tri thức được<br>chia sẻ <span>không giới hạn.</span></h1>
+
+        <p>
+          Khám phá, tải xuống và chia sẻ tài liệu giáo dục.
+          Kết nối cộng đồng giáo viên và người học trên cùng một nền tảng.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#documents" class="btn btn-primary btn-large">Khám phá tài liệu →</a>
+          <button class="btn btn-ghost btn-large" id="uploadOpen">Tải tài liệu lên</button>
+        </div>
+
+        <div class="hero-note">
+          <span>✦</span> Chia sẻ tri thức · Kết nối cộng đồng · Cùng phát triển
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+
+        <div class="glass-panel">
+          <div class="panel-top">
+            <span class="dot dot-purple"></span>
+            <span class="dot dot-blue"></span>
+            <span class="dot dot-cyan"></span>
+            <span class="panel-tag">TEACHER HUB</span>
+          </div>
+
+          <div class="book-icon">▤</div>
+          <div class="panel-title">Kho học liệu<br><b>của cộng đồng</b></div>
+
+          <div class="mini-bars">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+
+          <div class="panel-foot">
+            <span>LEARN</span>
+            <span>SHARE</span>
+            <span>GROW</span>
+          </div>
+        </div>
+
+        <div class="float-card float-card-one">📚 Kho tài liệu
+          <small>Kiến thức luôn được sẻ chia</small>
+        </div>
+        <div class="float-card float-card-two">✨ Cộng đồng giáo dục
+          <small>Cùng nhau phát triển</small>
+        </div>
+      </div>
     </section>
-    <section class="stats wrap"><div class="stat"><b id="statDocs">—</b><span>Tài liệu công khai</span></div><div class="stat"><b id="statSubjects">—</b><span>Môn học</span></div><div class="stat"><b id="statDownloads">—</b><span>Lượt tải ghi nhận</span></div><div class="stat"><b id="statMembers">—</b><span>Giáo viên tham gia</span></div></section>
-    <section class="section wrap" id="library"><div class="section-heading"><div><div class="eyebrow">THƯ VIỆN TRI THỨC</div><h2>Khám phá tài liệu</h2><p>Tìm kiếm tài liệu phục vụ giảng dạy và học tập.</p></div><button class="btn btn-ghost" id="refreshBtn">↻ Làm mới</button></div>
-      <div class="filters"><label class="search-box"><span>⌕</span><input id="searchInput" placeholder="Tìm theo tên tài liệu, mô tả..." /></label><select id="subjectFilter"><option value="">Tất cả môn học</option></select><select id="gradeFilter"><option value="">Tất cả khối lớp</option><option>Lớp 1</option><option>Lớp 2</option><option>Lớp 3</option><option>Lớp 4</option><option>Lớp 5</option><option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option><option>Lớp 10</option><option>Lớp 11</option><option>Lớp 12</option></select><select id="sortFilter"><option value="newest">Mới nhất</option><option value="popular">Tải nhiều</option><option value="az">Tên A–Z</option></select></div>
-      <div id="documentGrid" class="document-grid"><div class="empty-state">Đang tải thư viện tài liệu...</div></div><div class="load-more-row"><button class="btn btn-ghost" id="loadMoreBtn">Tải thêm</button></div>
+
+    <section class="stats wrap">
+      <div class="stat">
+        <b id="statDocs">—</b>
+        <span>Tài liệu</span>
+      </div>
+      <div class="stat">
+        <b id="statSubjects">—</b>
+        <span>Môn học</span>
+      </div>
+      <div class="stat">
+        <b id="statDownloads">—</b>
+        <span>Lượt tải</span>
+      </div>
+      <div class="stat">
+        <b id="statMembers">—</b>
+        <span>Thành viên</span>
+      </div>
     </section>
-    <section class="section upload-section" id="upload"><div class="wrap upload-layout"><div><div class="eyebrow">ĐÓNG GÓP CỘNG ĐỒNG</div><h2>Một tài liệu tốt<br><span>có thể giúp hàng trăm người.</span></h2><p>Chia sẻ giáo án, bài tập, đề kiểm tra và học liệu hữu ích để đồng nghiệp cùng tham khảo.</p><ul class="benefits"><li>✓ Lưu trữ tài liệu tập trung</li><li>✓ Dễ dàng tìm kiếm và tải xuống</li><li>✓ Kết nối cộng đồng giáo viên</li></ul></div><div class="upload-card"><div class="upload-symbol">⇧</div><h3>Chia sẻ tài liệu của bạn</h3><p>Đăng nhập để tải lên tài liệu cho cộng đồng.</p><button class="btn btn-primary" id="uploadOpen">Bắt đầu đóng góp</button><small>PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX, JPG, PNG · Tối đa 20 MB</small></div></div></section>
-    <section class="section wrap" id="adminSection" hidden><div class="section-heading"><div><div class="eyebrow">QUẢN TRỊ HỆ THỐNG</div><h2>Bảng điều khiển Admin</h2><p>Chỉ tài khoản có role admin trong Supabase mới truy cập được.</p></div></div><div class="admin-card"><h3>Tài liệu gần đây</h3><div id="adminDocuments">Đang tải...</div></div></section>
+
+    <section class="section wrap" id="documents">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">THƯ VIỆN HỌC LIỆU</div>
+          <h2>Khám phá tài liệu</h2>
+          <p>Tìm kiếm tài liệu phù hợp với nhu cầu học tập và giảng dạy.</p>
+        </div>
+
+        <button class="btn btn-ghost" id="refreshBtn">↻ Làm mới</button>
+      </div>
+
+      <div class="filters">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Tìm tên tài liệu...">
+        </div>
+
+        <select id="subjectFilter">
+          <option value="">Tất cả môn học</option>
+        </select>
+
+        <select id="gradeFilter">
+          <option value="">Tất cả khối</option>
+          <option value="Lớp 1">Lớp 1</option>
+          <option value="Lớp 2">Lớp 2</option>
+          <option value="Lớp 3">Lớp 3</option>
+          <option value="Lớp 4">Lớp 4</option>
+          <option value="Lớp 5">Lớp 5</option>
+          <option value="Lớp 6">Lớp 6</option>
+          <option value="Lớp 7">Lớp 7</option>
+          <option value="Lớp 8">Lớp 8</option>
+          <option value="Lớp 9">Lớp 9</option>
+          <option value="Lớp 10">Lớp 10</option>
+          <option value="Lớp 11">Lớp 11</option>
+          <option value="Lớp 12">Lớp 12</option>
+        </select>
+
+        <select id="sortFilter">
+          <option value="newest">Mới nhất</option>
+          <option value="popular">Phổ biến</option>
+          <option value="az">Tên A–Z</option>
+        </select>
+      </div>
+
+      <div class="document-grid" id="documentGrid">
+        <div class="empty-state">Đang tải tài liệu...</div>
+      </div>
+
+      <div class="load-more-row">
+        <button class="btn btn-ghost hidden" id="loadMoreBtn">Xem thêm tài liệu</button>
+      </div>
+    </section>
+
+    <section class="upload-section" id="upload">
+      <div class="wrap upload-layout">
+        <div>
+          <div class="eyebrow">ĐÓNG GÓP CHO CỘNG ĐỒNG</div>
+          <h2>Chia sẻ kiến thức.<br><span>Lan tỏa giá trị.</span></h2>
+          <p>
+            Mỗi tài liệu bạn chia sẻ có thể giúp ích cho rất nhiều
+            giáo viên và học sinh khác.
+          </p>
+
+          <ul class="benefits">
+            <li>✓ Chia sẻ tài liệu học tập và giảng dạy</li>
+            <li>✓ Kết nối cộng đồng giáo dục</li>
+            <li>✓ Lưu trữ học liệu tập trung</li>
+          </ul>
+        </div>
+
+        <div class="upload-card">
+          <div class="upload-symbol">↑</div>
+          <h3>Đóng góp tài liệu</h3>
+          <p>Chia sẻ học liệu của bạn với cộng đồng Teacher Hub.</p>
+          <button class="btn btn-primary btn-large" id="uploadOpen">Tải tài liệu lên</button>
+          <small>Hỗ trợ PDF, Word, PowerPoint, Excel và ảnh. Tối đa 20 MB.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="adminSection" hidden>
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">QUẢN TRỊ</div>
+          <h2>Khu vực quản trị</h2>
+          <p>Quản lý trạng thái tài liệu được đăng tải.</p>
+        </div>
+        <a href="./admin.html" class="btn btn-primary">Mở Admin →</a>
+      </div>
+
+      <div class="admin-card">
+        <h3>Quản lý tài liệu gần đây</h3>
+        <div id="adminDocuments">Đang tải...</div>
+      </div>
+    </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">T</span><span>TEACHER<span class="brand-accent">HUB</span><small>CHIA SẺ TRI THỨC · KẾT NỐI GIÁO VIÊN</small></span></a><span>© <span id="year"></span> Teacher Hub. Cùng nhau lan tỏa tri thức.</span></div></footer>
-  <div class="modal-backdrop hidden" id="authModal"><section class="modal"><button class="modal-close" data-close="authModal">×</button><div class="eyebrow">CHÀO MỪNG BẠN</div><h2 id="authTitle">Đăng nhập</h2><p id="authDescription">Đăng nhập để tham gia cộng đồng Teacher Hub.</p><form id="authForm"><label>Họ và tên<input id="fullName" autocomplete="name" placeholder="Tên của bạn" /></label><label>Email<input id="authEmail" type="email" required autocomplete="email" placeholder="name@example.com" /></label><label>Mật khẩu<input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Ít nhất 6 ký tự" /></label><button class="btn btn-primary btn-wide" id="authSubmit">Đăng nhập</button></form><button class="text-button" id="authSwitch">Chưa có tài khoản? Đăng ký</button><button class="text-button" id="forgotBtn">Quên mật khẩu?</button><div id="authMessage" class="form-message"></div></section></div>
-  <div class="modal-backdrop hidden" id="uploadModal"><section class="modal modal-wide"><button class="modal-close" data-close="uploadModal">×</button><div class="eyebrow">ĐÓNG GÓP HỌC LIỆU</div><h2>Tải lên tài liệu</h2><p>Thông tin rõ ràng giúp mọi người tìm thấy tài liệu dễ dàng hơn.</p><form id="uploadForm"><label>Tên tài liệu<input id="docTitle" required maxlength="160" placeholder="Ví dụ: Giáo án Toán - Chủ đề phân số" /></label><label>Mô tả<textarea id="docDescription" rows="3" maxlength="1200" placeholder="Nội dung, mục tiêu hoặc lưu ý..."></textarea></label><div class="form-row"><label>Môn học<input id="docSubject" required placeholder="Ví dụ: Toán" /></label><label>Khối lớp<input id="docGrade" placeholder="Ví dụ: Lớp 6" /></label></div><label class="file-drop"> <span>⇧</span><b>Chọn tệp từ thiết bị</b><small>PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX, JPG, PNG · tối đa 20 MB</small><input id="docFile" type="file" required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png" /></label><button class="btn btn-primary btn-wide" id="uploadSubmit">Tải tài liệu lên</button></form><div id="uploadMessage" class="form-message"></div></section></div>
-  <div class="modal-backdrop hidden" id="detailModal"><section class="modal modal-wide"><button class="modal-close" data-close="detailModal">×</button><div id="detailContent"></div></section></div>
-  <div id="toast" class="toast" role="status"></div>
-  <script type="module" src="app.js"></script>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">T</span>
+        <span>TEACHER <span class="brand-accent">HUB</span></span>
+      </a>
+      <span>© <span id="year"></span> Teacher Hub. Chia sẻ tri thức, kết nối cộng đồng.</span>
+    </div>
+  </footer>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal">
+      <button class="modal-close" data-close="authModal">×</button>
+      <div class="eyebrow">TEACHER HUB ACCOUNT</div>
+      <h2 id="authTitle">Đăng nhập</h2>
+      <p id="authDescription">Đăng nhập để tham gia cộng đồng Teacher Hub.</p>
+
+      <form id="authForm">
+        <label class="hidden">
+          Họ và tên
+          <input id="fullName" type="text" placeholder="Nguyễn Văn A">
+        </label>
+
+        <label>
+          Email
+          <input id="authEmail" type="email" placeholder="email@example.com" required>
+        </label>
+
+        <label>
+          Mật khẩu
+          <input id="authPassword" type="password" placeholder="Nhập mật khẩu" required minlength="6">
+        </label>
+
+        <button class="btn btn-primary btn-wide" id="authSubmit" type="submit">Đăng nhập</button>
+      </form>
+
+      <div class="form-message" id="authMessage"></div>
+      <button class="text-button" id="authSwitch">Chưa có tài khoản? Đăng ký</button>
+      <button class="text-button" id="forgotBtn">Quên mật khẩu?</button>
+    </div>
+  </div>
+
+  <!-- UPLOAD MODAL -->
+  <div class="modal-backdrop hidden" id="uploadModal">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close="uploadModal">×</button>
+      <div class="eyebrow">CONTRIBUTE</div>
+      <h2>Tải tài liệu lên</h2>
+      <p>Điền thông tin và chọn tài liệu muốn chia sẻ.</p>
+
+      <form id="uploadForm">
+        <label>
+          Tên tài liệu
+          <input id="docTitle" type="text" placeholder="Nhập tên tài liệu" required maxlength="180">
+        </label>
+
+        <label>
+          Mô tả
+          <textarea id="docDescription" rows="3" placeholder="Mô tả nội dung tài liệu"></textarea>
+        </label>
+
+        <div class="form-row">
+          <label>
+            Môn học
+            <input id="docSubject" type="text" placeholder="Ví dụ: Toán" required>
+          </label>
+
+          <label>
+            Khối lớp
+            <input id="docGrade" type="text" placeholder="Ví dụ: Lớp 6">
+          </label>
+        </div>
+
+        <label class="file-drop">
+          <span>↑</span>
+          Chọn tệp tài liệu
+          <input id="docFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png" required>
+          <small>Giới hạn 20 MB</small>
+        </label>
+
+        <button class="btn btn-primary btn-wide" id="uploadSubmit" type="submit">Tải tài liệu lên</button>
+      </form>
+
+      <div class="form-message" id="uploadMessage"></div>
+    </div>
+  </div>
+
+  <!-- DOCUMENT DETAIL MODAL -->
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close="detailModal">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./app.js"></script>
+  <style>
+    .nav.mobile-visible {
+      display: flex;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      right: 0;
+      padding: 20px;
+      flex-direction: column;
+      gap: 15px;
+      background: #11152a;
+      border-bottom: 1px solid rgba(176,188,255,.13);
+    }
+    .upload-card .btn { margin-top: 15px; }
+    .modal label.hidden { display: none; }
+  </style>
 </body>
 </html>
+```
