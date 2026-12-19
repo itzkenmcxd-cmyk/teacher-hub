@@ -1,42 +1,459 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090b18" />
-  <meta name="description" content="Teacher Hub - Nền tảng chia sẻ tài liệu giáo dục." />
-  <title>Teacher Hub — Kho tài liệu giáo dục</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Hub — Kho tài liệu giảng dạy</title>
+<meta name="description" content="Nền tảng chia sẻ tài liệu giảng dạy cho giáo viên toàn quốc.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090916;--panel:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--txt:#ececf8;--mut:#9b9bbb;--p:#8b5cf6;--b:#3b82f6;--c:#22d3ee;--ok:#34d399;--err:#f87171;--g:linear-gradient(120deg,#8b5cf6,#3b82f6 55%,#22d3ee)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:var(--txt);background:var(--bg) radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.25),transparent),radial-gradient(700px 500px at 0 100%,rgba(34,211,238,.13),transparent) fixed}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:22px 14px;border-right:1px solid var(--line);background:rgba(255,255,255,.03);backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;padding:4px 10px 18px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--g);display:grid;place-items:center;font-style:normal}
+.side a,.side button.lnk{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;color:var(--mut);background:none;border:0;font:inherit;cursor:pointer}
+.side a:hover,.side button.lnk:hover{background:var(--panel);color:var(--txt)}
+.side a.on{background:rgba(139,92,246,.18);color:#fff}
+.side .sp{flex:1}
+.main{padding:28px clamp(16px,4vw,48px) 0;min-width:0}
+.mnav{display:none}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:600;margin:34px 0 14px}
+h3{font-size:16px;font-weight:600}
+.mut{color:var(--mut)}.sm{font-size:13px}
+.hero{padding:36px 0 10px;max-width:760px}
+.hero p{color:var(--mut);margin:14px 0 22px;font-size:17px}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px)}
+.card{padding:16px;display:block}
+a.card:hover{border-color:rgba(139,92,246,.6);transition:border-color .15s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.doc{display:flex;flex-direction:column;gap:6px}
+.ext{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--g);color:#fff}
+.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-top:auto;padding-top:8px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:6px}
+.stats b{display:block;font-size:26px}.stats span{color:var(--mut);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font:inherit;color:var(--txt);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+select option{background:#14142b}
+textarea{min-height:90px;resize:vertical}
+.row>input,.row>select{flex:1;min-width:150px;width:auto}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--g);color:#fff;display:inline-block}
+.btn:hover{filter:brightness(1.1)}.btn[disabled]{opacity:.5;cursor:wait}
+.btn.ghost{background:var(--panel);border:1px solid var(--line)}
+.btn.danger{background:#dc2626}.btn.sm{padding:5px 11px;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.chip:hover{border-color:var(--c)}
+.pager{display:flex;gap:6px;justify-content:center;margin:24px 0;flex-wrap:wrap}
+.pager button{min-width:38px}
+.sk{height:130px;border-radius:16px;background:linear-gradient(90deg,var(--panel),rgba(255,255,255,.1),var(--panel));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.empty{text-align:center;padding:50px 10px;color:var(--mut)}
+.empty h2{color:var(--txt);margin-top:0}
+.two{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+.prev{width:100%;height:520px;border:0;border-radius:12px;background:#fff}
+img.prev{object-fit:contain;height:auto;max-height:620px}
+.cmt{padding:12px 0;border-bottom:1px solid var(--line)}
+.stars button{background:none;border:0;font-size:24px;color:#555;cursor:pointer}.stars button.on{color:#fbbf24}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.tabs a{padding:7px 14px;border-radius:10px;background:var(--panel)}.tabs a.on{background:var(--p)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl-w{overflow-x:auto}
+.ava{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--g);display:grid;place-items:center;font-size:28px;font-weight:800}
+.auth{max-width:420px;margin:30px auto}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.1)}
+.tag.bad{background:rgba(248,113,113,.25)}.tag.good{background:rgba(52,211,153,.25)}
+#toasts{position:fixed;right:16px;top:16px;z-index:50;display:grid;gap:8px}
+.toast{padding:11px 16px;border-radius:12px;background:#17172e;border:1px solid var(--line);border-left:4px solid var(--ok);max-width:340px}
+.toast.err{border-left-color:var(--err)}
+.foot{margin-top:60px;padding:26px 0 90px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr}.side{display:none}
+ .mnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(14,14,30,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px env(safe-area-inset-right) calc(6px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+ .mnav a,.mnav button{flex:1;text-align:center;font:inherit;font-size:12px;color:var(--mut);background:none;border:0;padding:6px 2px}
+ .mnav a.on{color:#fff}
+ .two{grid-template-columns:1fr}.prev{height:380px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#home"><span class="brand-mark">T</span><span>TEACHER<span class="brand-accent">HUB</span><small>CHIA SẺ TRI THỨC · KẾT NỐI GIÁO VIÊN</small></span></a>
-    <nav class="nav"><a href="#home">Trang chủ</a><a href="#library">Kho tài liệu</a><a href="#upload">Đóng góp</a></nav>
-    <div class="top-actions"><span id="userLabel" class="user-label"></span><button class="btn btn-ghost" id="loginOpen">Đăng nhập</button><button class="btn btn-primary" id="signupOpen">Tham gia ngay</button><button class="btn btn-ghost hidden" id="logoutBtn">Đăng xuất</button></div>
-    <button class="mobile-menu" id="mobileMenu" aria-label="Mở menu">☰</button>
-  </header>
-  <main id="home">
-    <section class="hero wrap">
-      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> CỘNG ĐỒNG GIÁO DỤC MỞ</div><h1>Chia sẻ tài liệu.<br><span>Lan tỏa tri thức.</span></h1><p>Không gian kết nối giáo viên, nơi tài liệu giảng dạy chất lượng được tìm thấy, chia sẻ và phát triển mỗi ngày.</p><div class="hero-actions"><a class="btn btn-primary btn-large" href="#library">Khám phá tài liệu <span>↗</span></a><a class="btn btn-ghost btn-large" href="#upload">Đóng góp tài liệu</a></div><div class="hero-note"><span>✦</span> Cùng xây dựng thư viện giáo dục hữu ích cho mọi người</div></div>
-      <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="glass-panel panel-main"><div class="panel-top"><span class="dot dot-purple"></span><span class="dot dot-blue"></span><span class="dot dot-cyan"></span><span class="panel-tag">TEACHER SPACE</span></div><div class="book-icon">▤</div><div class="panel-title">Kho tri thức<br><b>không giới hạn</b></div><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="panel-foot"><span>LEARN · SHARE · GROW</span><span>✧</span></div></div><div class="float-card float-card-one">📚 <b>Tài liệu mới</b><small>Cập nhật mỗi ngày</small></div><div class="float-card float-card-two">✦ <b>Cộng đồng</b><small>Cùng nhau tiến bộ</small></div></div>
-    </section>
-    <section class="stats wrap"><div class="stat"><b id="statDocs">—</b><span>Tài liệu công khai</span></div><div class="stat"><b id="statSubjects">—</b><span>Môn học</span></div><div class="stat"><b id="statDownloads">—</b><span>Lượt tải ghi nhận</span></div><div class="stat"><b id="statMembers">—</b><span>Giáo viên tham gia</span></div></section>
-    <section class="section wrap" id="library"><div class="section-heading"><div><div class="eyebrow">THƯ VIỆN TRI THỨC</div><h2>Khám phá tài liệu</h2><p>Tìm kiếm tài liệu phục vụ giảng dạy và học tập.</p></div><button class="btn btn-ghost" id="refreshBtn">↻ Làm mới</button></div>
-      <div class="filters"><label class="search-box"><span>⌕</span><input id="searchInput" placeholder="Tìm theo tên tài liệu, mô tả..." /></label><select id="subjectFilter"><option value="">Tất cả môn học</option></select><select id="gradeFilter"><option value="">Tất cả khối lớp</option><option>Lớp 1</option><option>Lớp 2</option><option>Lớp 3</option><option>Lớp 4</option><option>Lớp 5</option><option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option><option>Lớp 10</option><option>Lớp 11</option><option>Lớp 12</option></select><select id="sortFilter"><option value="newest">Mới nhất</option><option value="popular">Tải nhiều</option><option value="az">Tên A–Z</option></select></div>
-      <div id="documentGrid" class="document-grid"><div class="empty-state">Đang tải thư viện tài liệu...</div></div><div class="load-more-row"><button class="btn btn-ghost" id="loadMoreBtn">Tải thêm</button></div>
-    </section>
-    <section class="section upload-section" id="upload"><div class="wrap upload-layout"><div><div class="eyebrow">ĐÓNG GÓP CỘNG ĐỒNG</div><h2>Một tài liệu tốt<br><span>có thể giúp hàng trăm người.</span></h2><p>Chia sẻ giáo án, bài tập, đề kiểm tra và học liệu hữu ích để đồng nghiệp cùng tham khảo.</p><ul class="benefits"><li>✓ Lưu trữ tài liệu tập trung</li><li>✓ Dễ dàng tìm kiếm và tải xuống</li><li>✓ Kết nối cộng đồng giáo viên</li></ul></div><div class="upload-card"><div class="upload-symbol">⇧</div><h3>Chia sẻ tài liệu của bạn</h3><p>Đăng nhập để tải lên tài liệu cho cộng đồng.</p><button class="btn btn-primary" id="uploadOpen">Bắt đầu đóng góp</button><small>PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX, JPG, PNG · Tối đa 20 MB</small></div></div></section>
-    <section class="section wrap" id="adminSection" hidden><div class="section-heading"><div><div class="eyebrow">QUẢN TRỊ HỆ THỐNG</div><h2>Bảng điều khiển Admin</h2><p>Chỉ tài khoản có role admin trong Supabase mới truy cập được.</p></div></div><div class="admin-card"><h3>Tài liệu gần đây</h3><div id="adminDocuments">Đang tải...</div></div></section>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main"><div id="view"><p class="mut" style="padding:40px 0">Đang tải Teacher Hub… Nếu dòng này không biến mất, hãy bật JavaScript và kiểm tra kết nối mạng.</p></div>
+    <footer class="foot">
+      <b>Teacher Hub</b> — nơi giáo viên cả nước chia sẻ tài liệu cho nhau. Tài liệu do thành viên đăng tải; hãy báo cáo nếu thấy nội dung vi phạm.
+    </footer>
   </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">T</span><span>TEACHER<span class="brand-accent">HUB</span><small>CHIA SẺ TRI THỨC · KẾT NỐI GIÁO VIÊN</small></span></a><span>© <span id="year"></span> Teacher Hub. Cùng nhau lan tỏa tri thức.</span></div></footer>
-  <div class="modal-backdrop hidden" id="authModal"><section class="modal"><button class="modal-close" data-close="authModal">×</button><div class="eyebrow">CHÀO MỪNG BẠN</div><h2 id="authTitle">Đăng nhập</h2><p id="authDescription">Đăng nhập để tham gia cộng đồng Teacher Hub.</p><form id="authForm"><label>Họ và tên<input id="fullName" autocomplete="name" placeholder="Tên của bạn" /></label><label>Email<input id="authEmail" type="email" required autocomplete="email" placeholder="name@example.com" /></label><label>Mật khẩu<input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Ít nhất 6 ký tự" /></label><button class="btn btn-primary btn-wide" id="authSubmit">Đăng nhập</button></form><button class="text-button" id="authSwitch">Chưa có tài khoản? Đăng ký</button><button class="text-button" id="forgotBtn">Quên mật khẩu?</button><div id="authMessage" class="form-message"></div></section></div>
-  <div class="modal-backdrop hidden" id="uploadModal"><section class="modal modal-wide"><button class="modal-close" data-close="uploadModal">×</button><div class="eyebrow">ĐÓNG GÓP HỌC LIỆU</div><h2>Tải lên tài liệu</h2><p>Thông tin rõ ràng giúp mọi người tìm thấy tài liệu dễ dàng hơn.</p><form id="uploadForm"><label>Tên tài liệu<input id="docTitle" required maxlength="160" placeholder="Ví dụ: Giáo án Toán - Chủ đề phân số" /></label><label>Mô tả<textarea id="docDescription" rows="3" maxlength="1200" placeholder="Nội dung, mục tiêu hoặc lưu ý..."></textarea></label><div class="form-row"><label>Môn học<input id="docSubject" required placeholder="Ví dụ: Toán" /></label><label>Khối lớp<input id="docGrade" placeholder="Ví dụ: Lớp 6" /></label></div><label class="file-drop"> <span>⇧</span><b>Chọn tệp từ thiết bị</b><small>PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX, JPG, PNG · tối đa 20 MB</small><input id="docFile" type="file" required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png" /></label><button class="btn btn-primary btn-wide" id="uploadSubmit">Tải tài liệu lên</button></form><div id="uploadMessage" class="form-message"></div></section></div>
-  <div class="modal-backdrop hidden" id="detailModal"><section class="modal modal-wide"><button class="modal-close" data-close="detailModal">×</button><div id="detailContent"></div></section></div>
-  <div id="toast" class="toast" role="status"></div>
-  <script type="module" src="app.js"></script>
+</div>
+<nav class="mnav" id="mnav"></nav>
+<div id="toasts" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// Điền thông tin Supabase của bạn (Project Settings > API). Chỉ dùng anon public key.
+window.TEACHER_HUB_CONFIG = {
+  SUPABASE_URL: "YOUR_SUPABASE_URL",
+  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_KEY"
+};
+
+</script>
+<script>
+(() => {
+'use strict';
+const cfg = window.TEACHER_HUB_CONFIG || {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const view = h => { $('#view').innerHTML = h; };
+const LEVELS = ['Tiểu học','THCS','THPT','Đại học','Dùng chung'];
+const EXTS = {pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png'};
+const MAX = 20 * 1024 * 1024, PAGE = 12;
+const SEL = '*, profiles(full_name,avatar_url), categories(name)';
+const S = { user: null, profile: null, cats: [] };
+const isAdmin = () => S.profile?.role === 'admin';
+const fmtDate = d => new Date(d).toLocaleDateString('vi-VN');
+const fmtSize = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.ceil(n / 1024) + ' KB';
+const clean = s => String(s || '').trim().replace(/[,()%*\\]/g, ' ').slice(0, 80);
+
+if (!cfg.SUPABASE_URL || cfg.SUPABASE_URL.startsWith('YOUR') || !cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_ANON_KEY.startsWith('YOUR')) {
+  view('<div class="auth glass card"><h2>Chưa cấu hình Supabase</h2><p class="mut">Mở file <b>js/config.js</b> và điền SUPABASE_URL cùng SUPABASE_ANON_KEY, rồi tải lại trang. Xem README.md để biết chi tiết.</p></div>');
+  return;
+}
+if (!window.supabase) {
+  view('<div class="auth glass card"><h2>Không tải được thư viện Supabase</h2><p class="mut">Trình duyệt không tải được thư viện từ cdn.jsdelivr.net (mạng hoặc tiện ích chặn quảng cáo có thể đang chặn). Hãy tắt tiện ích chặn, thử mạng khác rồi tải lại trang (Ctrl+F5).</p></div>');
+  return;
+}
+const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+
+function toast(msg, err) {
+  const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg;
+  $('#toasts').append(t); setTimeout(() => t.remove(), 4500);
+}
+const fail = e => toast(e?.message || 'Có lỗi xảy ra, vui lòng thử lại.', true);
+const skeleton = () => view('<div class="grid">' + '<div class="sk"></div>'.repeat(6) + '</div>');
+const empty = (t, p) => `<div class="empty"><h2>${esc(t)}</h2><p>${esc(p || '')}</p></div>`;
+const need = () => { toast('Hãy đăng nhập để thực hiện thao tác này', true); location.hash = '#/login'; };
+
+async function loadSession() {
+  const { data: { session } } = await sb.auth.getSession();
+  S.user = session?.user ?? null; S.profile = null;
+  if (S.user) { const { data } = await sb.from('profiles').select('*').eq('id', S.user.id).single(); S.profile = data; }
+}
+
+function nav(cur) {
+  const items = [['', 'Trang chủ'], ['docs', 'Kho tài liệu'], ['upload', 'Đăng tài liệu'], ['favorites', 'Yêu thích'], ['profile', 'Hồ sơ']];
+  if (isAdmin()) items.push(['admin', 'Quản trị']);
+  const link = ([h, t]) => `<a href="#/${h}" class="${cur === h ? 'on' : ''}">${t}</a>`;
+  const auth = S.user ? '<button class="lnk" data-act="logout">Đăng xuất</button>' : '<a href="#/login">Đăng nhập</a>';
+  $('#side').innerHTML = '<a class="logo" href="#/"><i>🎓</i>Teacher Hub</a>' + items.map(link).join('') + '<div class="sp"></div>' + auth;
+  const m = [['', 'Trang chủ'], ['docs', 'Tài liệu'], ['upload', 'Đăng'], ['favorites', 'Yêu thích'], [S.user ? 'profile' : 'login', S.user ? 'Hồ sơ' : 'Đăng nhập']];
+  $('#mnav').innerHTML = m.map(link).join('') + (isAdmin() ? link(['admin', 'Admin']) : '');
+}
+
+const card = d => `<a class="card doc" href="#/doc/${d.id}"><span class="ext">${esc((d.file_type || '').toUpperCase())}</span><h3>${esc(d.title)}</h3>
+<span class="mut sm">${esc(d.categories?.name || 'Môn khác')} – ${esc(d.level)}${d.grade ? ', lớp ' + esc(d.grade) : ''}</span>
+<div class="meta"><span>${esc(d.profiles?.full_name || 'Giáo viên')}</span><span>⬇ ${d.downloads}</span><span>★ ${d.rating_count ? Number(d.rating_avg).toFixed(1) : '–'}</span><span>${fmtDate(d.created_at)}</span></div></a>`;
+const cards = a => a.length ? `<div class="grid">${a.map(card).join('')}</div>` : empty('Chưa có tài liệu', 'Hãy là người đầu tiên đăng tài liệu.');
+const catOpts = sel => S.cats.map(c => `<option value="${c.id}" ${String(sel) === String(c.id) ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+const lvlOpts = sel => LEVELS.map(l => `<option ${sel === l ? 'selected' : ''}>${l}</option>`).join('');
+
+// ---------- ROUTER ----------
+async function route() {
+  const [path, qs] = (location.hash.slice(1) || '/').split('?');
+  const p = new URLSearchParams(qs || ''), seg = path.split('/').filter(Boolean), r = seg[0] || '';
+  nav(r); skeleton();
+  try {
+    if (!S.cats.length) S.cats = (await sb.from('categories').select('*').order('sort')).data || [];
+    if (r === '') await pHome();
+    else if (r === 'docs') await pDocs(p);
+    else if (r === 'doc') await pDoc(seg[1]);
+    else if (r === 'upload') await pUpload();
+    else if (r === 'favorites') await pFav();
+    else if (r === 'profile') await pProfile(seg[1]);
+    else if (r === 'login') pAuth(p.get('m') || 'login');
+    else if (r === 'reset') pReset();
+    else if (r === 'admin') await pAdmin(seg[1] || 'stats');
+    else view(empty('Không tìm thấy trang', 'Đường dẫn này không tồn tại.'));
+  } catch (e) { view(empty('Đã xảy ra lỗi', e.message)); }
+  window.scrollTo(0, 0);
+}
+
+// ---------- TRANG CHỦ ----------
+async function pHome() {
+  const [st, nw, hot] = await Promise.all([
+    sb.rpc('public_stats'),
+    sb.from('documents').select(SEL).eq('status', 'approved').order('created_at', { ascending: false }).limit(6),
+    sb.from('documents').select(SEL).eq('status', 'approved').order('downloads', { ascending: false }).limit(6)]);
+  const s = st.data || {};
+  view(`<section class="hero"><h1>Giáo án, đề thi, bài giảng — <span class="grad">từ giáo viên, cho giáo viên.</span></h1>
+<p>Tìm và tải tài liệu giảng dạy miễn phí. Đăng nhập để chia sẻ tài liệu của bạn với đồng nghiệp cả nước.</p>
+<form class="row" data-form="search"><input name="q" placeholder="Tìm theo tên, từ khóa, mô tả…" aria-label="Tìm tài liệu"><button class="btn">Tìm tài liệu</button></form>
+<div class="stats"><div><b>${s.documents ?? 0}</b><span>tài liệu</span></div><div><b>${s.members ?? 0}</b><span>thành viên</span></div><div><b>${s.downloads ?? 0}</b><span>lượt tải</span></div></div></section>
+<h2>Môn học</h2><div class="chips">${S.cats.map(c => `<a class="chip" href="#/docs?cat=${c.id}">${esc(c.name)}</a>`).join('')}</div>
+<h2>Mới đăng</h2>${cards(nw.data || [])}<h2>Nổi bật (tải nhiều nhất)</h2>${cards((hot.data || []).filter(d => d.downloads > 0))}`);
+}
+
+// ---------- KHO TÀI LIỆU ----------
+async function pDocs(p) {
+  const q = clean(p.get('q')), cat = p.get('cat') || '', lvl = p.get('lvl') || '', grade = clean(p.get('grade')), sort = p.get('sort') || 'new', pg = Math.max(1, +p.get('pg') || 1);
+  let qr = sb.from('documents').select(SEL, { count: 'exact' }).eq('status', 'approved');
+  if (q) qr = qr.or(`title.ilike.%${q}%,description.ilike.%${q}%,keywords.ilike.%${q}%`);
+  if (cat) qr = qr.eq('category_id', +cat);
+  if (lvl) qr = qr.eq('level', lvl);
+  if (grade) qr = qr.eq('grade', grade);
+  qr = qr.order(sort === 'pop' ? 'downloads' : 'created_at', { ascending: false }).range((pg - 1) * PAGE, pg * PAGE - 1);
+  const { data, count, error } = await qr; if (error) throw error;
+  const pages = Math.ceil((count || 0) / PAGE);
+  const mk = n => { const u = new URLSearchParams(p); u.set('pg', n); return '#/docs?' + u; };
+  view(`<h1>Kho tài liệu</h1><form class="row glass card" data-form="filter" style="margin:18px 0">
+<input name="q" value="${esc(q)}" placeholder="Tìm kiếm…"><select name="cat"><option value="">Mọi môn</option>${catOpts(cat)}</select>
+<select name="lvl"><option value="">Mọi cấp</option>${lvlOpts(lvl)}</select>
+<input name="grade" value="${esc(grade)}" placeholder="Lớp (vd: 10)" style="max-width:130px">
+<select name="sort"><option value="new">Mới nhất</option><option value="pop" ${sort === 'pop' ? 'selected' : ''}>Phổ biến nhất</option></select><button class="btn">Lọc</button></form>
+<p class="mut sm">${count || 0} tài liệu</p>${data.length ? cards(data) : empty('Không tìm thấy tài liệu', 'Thử bỏ bớt bộ lọc hoặc đổi từ khóa.')}
+${pages > 1 ? `<div class="pager">${Array.from({ length: pages }, (_, i) => `<a class="btn sm ${i + 1 === pg ? '' : 'ghost'}" href="${mk(i + 1)}">${i + 1}</a>`).join('')}</div>` : ''}`);
+}
+
+// ---------- CHI TIẾT ----------
+async function pDoc(id) {
+  const { data: d, error } = await sb.from('documents').select(SEL).eq('id', id).maybeSingle();
+  if (error || !d) return view(empty('Không tìm thấy tài liệu', 'Tài liệu có thể đã bị xóa hoặc đang bị ẩn.'));
+  const [cm, fav, rt] = await Promise.all([
+    sb.from('comments').select('*, profiles(full_name)').eq('document_id', id).order('created_at', { ascending: false }),
+    S.user ? sb.from('favorites').select('document_id').eq('document_id', id).eq('user_id', S.user.id).maybeSingle() : { data: null },
+    S.user ? sb.from('ratings').select('stars').eq('document_id', id).eq('user_id', S.user.id).maybeSingle() : { data: null }]);
+  const my = rt.data?.stars || 0, canDel = S.user && (S.user.id === d.user_id || isAdmin());
+  view(`<div class="two"><div><span class="ext">${esc(d.file_type.toUpperCase())}</span><h1 style="font-size:30px;margin:8px 0">${esc(d.title)}</h1>
+${d.status === 'hidden' ? '<span class="tag bad">Đang bị ẩn</span>' : ''}
+<p class="mut sm">Đăng bởi <a href="#/profile/${d.user_id}"><u>${esc(d.profiles?.full_name || 'Giáo viên')}</u></a>, ${fmtDate(d.created_at)}, ${fmtSize(d.file_size)}, ${d.downloads} lượt tải</p>
+<p style="margin:14px 0;white-space:pre-wrap">${esc(d.description) || '<span class="mut">Chưa có mô tả.</span>'}</p>
+<div id="prev"></div>
+<h2>Bình luận (${cm.data?.length || 0})</h2>
+${S.user ? `<form data-form="comment" data-id="${d.id}"><textarea name="c" maxlength="1000" placeholder="Viết bình luận…" required></textarea><button class="btn" style="margin-top:8px">Gửi bình luận</button></form>` : '<p class="mut">Đăng nhập để bình luận.</p>'}
+${(cm.data || []).map(c => `<div class="cmt"><b>${esc(c.profiles?.full_name || 'Giáo viên')}</b> <span class="mut sm">${fmtDate(c.created_at)}</span>${S.user && (S.user.id === c.user_id || isAdmin()) ? ` <button class="btn sm ghost" data-act="delcmt" data-id="${c.id}">Xóa</button>` : ''}<p style="white-space:pre-wrap">${esc(c.content)}</p></div>`).join('') || '<p class="mut">Chưa có bình luận nào.</p>'}</div>
+<aside class="card glass"><div class="row"><button class="btn" data-act="download" data-id="${d.id}">⬇ Tải xuống</button>
+${['pdf', 'jpg', 'jpeg', 'png'].includes(d.file_type) ? `<button class="btn ghost" data-act="preview" data-id="${d.id}">Xem trước</button>` : ''}</div>
+<p style="margin-top:14px"><b>★ ${d.rating_count ? Number(d.rating_avg).toFixed(1) : '–'}</b> <span class="mut sm">(${d.rating_count} đánh giá)</span></p>
+<div class="stars" aria-label="Đánh giá của bạn">${[1, 2, 3, 4, 5].map(n => `<button class="${n <= my ? 'on' : ''}" data-act="rate" data-id="${d.id}" data-v="${n}" aria-label="${n} sao">★</button>`).join('')}</div>
+<div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="fav" data-id="${d.id}" data-v="${fav.data ? 1 : 0}">${fav.data ? '♥ Bỏ lưu' : '♡ Lưu yêu thích'}</button>
+<button class="btn ghost sm" data-act="share">Chia sẻ</button><button class="btn ghost sm" data-act="report" data-id="${d.id}">Báo cáo</button>
+${canDel ? `<button class="btn danger sm" data-act="deldoc" data-id="${d.id}" data-v="${esc(d.file_path)}">Xóa</button>` : ''}</div>
+<p class="mut sm" style="margin-top:14px">${esc(d.categories?.name || 'Môn khác')}, ${esc(d.level)}${d.grade ? ', lớp ' + esc(d.grade) : ''}</p></aside></div>`);
+  S.cur = d;
+}
+
+// ---------- ĐĂNG TÀI LIỆU ----------
+async function pUpload() {
+  if (!S.user) return need();
+  view(`<h1>Đăng tài liệu</h1><form class="glass card" data-form="upload" style="max-width:640px;margin-top:18px">
+<label>Tiêu đề</label><input name="title" required minlength="3" maxlength="200">
+<label>Mô tả</label><textarea name="desc" maxlength="3000"></textarea>
+<label>Từ khóa (cách nhau bằng dấu phẩy)</label><input name="kw" maxlength="300">
+<div class="row"><div style="flex:1"><label>Môn học</label><select name="cat" required>${catOpts('')}</select></div>
+<div style="flex:1"><label>Cấp học</label><select name="lvl">${lvlOpts('')}</select></div>
+<div style="flex:1"><label>Lớp</label><input name="grade" maxlength="10" placeholder="vd: 10"></div></div>
+<label>Tệp (PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX, JPG, PNG; tối đa 20 MB)</label>
+<input type="file" name="file" required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png">
+<button class="btn" style="margin-top:16px">Đăng tài liệu</button></form>`);
+}
+
+async function pFav() {
+  if (!S.user) return need();
+  const { data, error } = await sb.from('favorites').select('created_at, documents(' + SEL + ')').eq('user_id', S.user.id).order('created_at', { ascending: false });
+  if (error) throw error;
+  const docs = (data || []).map(f => f.documents).filter(Boolean);
+  view('<h1>Tài liệu yêu thích</h1><div style="margin-top:18px">' + (docs.length ? cards(docs) : empty('Chưa có tài liệu yêu thích', 'Bấm “Lưu yêu thích” ở trang tài liệu để lưu lại.')) + '</div>');
+}
+
+// ---------- HỒ SƠ ----------
+async function pProfile(id) {
+  if (!id) { if (!S.user) return need(); id = S.user.id; }
+  const [pr, dc] = await Promise.all([
+    sb.from('profiles').select('*').eq('id', id).maybeSingle(),
+    sb.from('documents').select(SEL).eq('user_id', id).order('created_at', { ascending: false })]);
+  const p = pr.data; if (!p) return view(empty('Không tìm thấy hồ sơ'));
+  const own = S.user?.id === id;
+  view(`<div class="row" style="gap:18px">${p.avatar_url ? `<img class="ava" src="${esc(p.avatar_url)}" alt="">` : `<div class="ava">${esc((p.full_name || '?')[0].toUpperCase())}</div>`}
+<div><h1 style="font-size:30px">${esc(p.full_name || 'Giáo viên')}</h1><p class="mut">${esc(p.school || 'Chưa cập nhật trường')} ${p.role === 'admin' ? '<span class="tag good">Quản trị viên</span>' : ''}</p></div></div>
+${own ? `<form class="glass card" data-form="profile" style="max-width:520px;margin-top:20px"><label>Họ và tên</label><input name="name" value="${esc(p.full_name)}" required maxlength="100">
+<label>Trường / đơn vị công tác</label><input name="school" value="${esc(p.school)}" maxlength="150"><label>Ảnh đại diện (JPG, PNG, WEBP, tối đa 2 MB)</label><input type="file" name="ava" accept=".jpg,.jpeg,.png,.webp">
+<button class="btn" style="margin-top:14px">Lưu hồ sơ</button></form>` : ''}
+<h2>Tài liệu đã đăng (${dc.data?.length || 0})</h2>${cards(dc.data || [])}`);
+}
+
+// ---------- ĐĂNG NHẬP ----------
+function pAuth(m) {
+  if (S.user) { location.hash = '#/'; return; }
+  const t = { login: 'Đăng nhập', register: 'Tạo tài khoản', forgot: 'Quên mật khẩu' }[m] || 'Đăng nhập';
+  view(`<div class="auth glass card"><h1 style="font-size:28px">${t}</h1><form data-form="${m}">
+${m === 'register' ? '<label>Họ và tên</label><input name="name" required maxlength="100">' : ''}
+<label>Email</label><input type="email" name="email" required autocomplete="email">
+${m !== 'forgot' ? '<label>Mật khẩu (ít nhất 8 ký tự)</label><input type="password" name="pw" required minlength="8" autocomplete="' + (m === 'login' ? 'current' : 'new') + '-password">' : ''}
+<button class="btn" style="margin-top:16px;width:100%">${t}</button></form>
+<p class="sm mut" style="margin-top:14px">${m !== 'login' ? '<a href="#/login"><u>Đăng nhập</u></a> ' : ''}${m !== 'register' ? '<a href="#/login?m=register"><u>Tạo tài khoản</u></a> ' : ''}${m !== 'forgot' ? '<a href="#/login?m=forgot"><u>Quên mật khẩu?</u></a>' : ''}</p></div>`);
+}
+function pReset() {
+  view(`<div class="auth glass card"><h1 style="font-size:28px">Đặt mật khẩu mới</h1><form data-form="reset"><label>Mật khẩu mới (ít nhất 8 ký tự)</label><input type="password" name="pw" required minlength="8" autocomplete="new-password"><button class="btn" style="margin-top:16px;width:100%">Lưu mật khẩu</button></form></div>`);
+}
+
+// ---------- ADMIN ----------
+async function logA(action, target) { await sb.from('admin_logs').insert({ admin_id: S.user.id, action, target: String(target || '').slice(0, 200) }); }
+async function pAdmin(tab) {
+  if (!isAdmin()) return view(empty('Không có quyền truy cập', 'Trang này chỉ dành cho quản trị viên.'));
+  const T = [['stats', 'Thống kê'], ['users', 'Người dùng'], ['docs', 'Tài liệu'], ['comments', 'Bình luận'], ['reports', 'Báo cáo'], ['cats', 'Danh mục'], ['logs', 'Nhật ký']];
+  let body = '';
+  const tbl = (h, rows) => rows.length ? `<div class="tbl-w"><table class="tbl"><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr>${rows.join('')}</table></div>` : empty('Không có dữ liệu');
+  const cnt = async (t, f) => { let q = sb.from(t).select('*', { count: 'exact', head: true }); if (f) q = f(q); return (await q).count || 0; };
+  if (tab === 'stats') {
+    const [u, d, h, c, r] = await Promise.all([cnt('profiles'), cnt('documents'), cnt('documents', q => q.eq('status', 'hidden')), cnt('comments'), cnt('reports', q => q.eq('status', 'open'))]);
+    body = `<div class="stats">${[[u, 'thành viên'], [d, 'tài liệu'], [h, 'đang ẩn'], [c, 'bình luận'], [r, 'báo cáo chưa xử lý']].map(([n, l]) => `<div class="card"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+  } else if (tab === 'users') {
+    const { data } = await sb.from('profiles').select('*').order('created_at', { ascending: false }).limit(200);
+    body = tbl(['Tên', 'Trường', 'Vai trò', 'Trạng thái', ''], (data || []).map(u => `<tr><td><a href="#/profile/${u.id}"><u>${esc(u.full_name || '(chưa có tên)')}</u></a></td><td>${esc(u.school)}</td><td>${u.role}</td><td>${u.is_banned ? '<span class="tag bad">Đã khóa</span>' : 'Hoạt động'}</td>
+<td>${u.id === S.user.id ? '' : `<button class="btn sm ghost" data-act="role" data-id="${u.id}" data-v="${u.role === 'admin' ? 'teacher' : 'admin'}">${u.role === 'admin' ? 'Gỡ admin' : 'Cấp admin'}</button> <button class="btn sm ${u.is_banned ? 'ghost' : 'danger'}" data-act="ban" data-id="${u.id}" data-v="${u.is_banned ? 0 : 1}">${u.is_banned ? 'Mở khóa' : 'Khóa'}</button>`}</td></tr>`));
+  } else if (tab === 'docs') {
+    const { data } = await sb.from('documents').select(SEL).order('created_at', { ascending: false }).limit(200);
+    body = tbl(['Tài liệu', 'Người đăng', 'Trạng thái', ''], (data || []).map(d => `<tr><td><a href="#/doc/${d.id}"><u>${esc(d.title)}</u></a></td><td>${esc(d.profiles?.full_name)}</td><td>${d.status === 'hidden' ? '<span class="tag bad">Ẩn</span>' : '<span class="tag good">Hiển thị</span>'}</td>
+<td><button class="btn sm ghost" data-act="status" data-id="${d.id}" data-v="${d.status === 'hidden' ? 'approved' : 'hidden'}">${d.status === 'hidden' ? 'Duyệt' : 'Ẩn'}</button> <button class="btn sm danger" data-act="deldoc" data-id="${d.id}" data-v="${esc(d.file_path)}" data-admin="1">Xóa</button></td></tr>`));
+  } else if (tab === 'comments') {
+    const { data } = await sb.from('comments').select('*, profiles(full_name)').order('created_at', { ascending: false }).limit(100);
+    body = tbl(['Người viết', 'Nội dung', 'Ngày', ''], (data || []).map(c => `<tr><td>${esc(c.profiles?.full_name)}</td><td><a href="#/doc/${c.document_id}">${esc(c.content.slice(0, 160))}</a></td><td>${fmtDate(c.created_at)}</td><td><button class="btn sm danger" data-act="delcmt" data-id="${c.id}" data-admin="1">Xóa</button></td></tr>`));
+  } else if (tab === 'reports') {
+    const { data } = await sb.from('reports').select('*, profiles(full_name), documents(title)').order('status').order('created_at', { ascending: false }).limit(100);
+    body = tbl(['Tài liệu', 'Lý do', 'Người báo', 'Trạng thái', ''], (data || []).map(r => `<tr><td><a href="#/doc/${r.document_id}"><u>${esc(r.documents?.title)}</u></a></td><td>${esc(r.reason)}</td><td>${esc(r.profiles?.full_name)}</td><td>${r.status === 'open' ? '<span class="tag bad">Chưa xử lý</span>' : '<span class="tag good">Đã xử lý</span>'}</td>
+<td>${r.status === 'open' ? `<button class="btn sm danger" data-act="rephide" data-id="${r.id}" data-v="${r.document_id}">Ẩn tài liệu</button> <button class="btn sm ghost" data-act="repdone" data-id="${r.id}">Bỏ qua</button>` : ''}</td></tr>`));
+  } else if (tab === 'cats') {
+    body = `<form class="row" data-form="cat" style="margin-bottom:14px"><input name="name" placeholder="Tên môn học mới" required maxlength="60"><button class="btn">Thêm danh mục</button></form>` +
+      tbl(['Tên', ''], S.cats.map(c => `<tr><td>${esc(c.name)}</td><td><button class="btn sm danger" data-act="delcat" data-id="${c.id}" data-v="${esc(c.name)}">Xóa</button></td></tr>`));
+  } else if (tab === 'logs') {
+    const { data } = await sb.from('admin_logs').select('*, profiles(full_name)').order('created_at', { ascending: false }).limit(100);
+    body = tbl(['Thời gian', 'Admin', 'Hành động', 'Đối tượng'], (data || []).map(l => `<tr><td>${new Date(l.created_at).toLocaleString('vi-VN')}</td><td>${esc(l.profiles?.full_name)}</td><td>${esc(l.action)}</td><td>${esc(l.target)}</td></tr>`));
+  }
+  view(`<h1>Quản trị</h1><div class="tabs">${T.map(([k, n]) => `<a href="#/admin/${k}" class="${k === tab ? 'on' : ''}">${n}</a>`).join('')}</div>${body}`);
+}
+
+// ---------- HÀNH ĐỘNG ----------
+const safeName = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80);
+const A = {
+  async logout() { await sb.auth.signOut(); toast('Đã đăng xuất'); },
+  share() { navigator.clipboard.writeText(location.href).then(() => toast('Đã sao chép đường dẫn'), () => toast('Không thể sao chép, hãy copy từ thanh địa chỉ', true)); },
+  async download(id) {
+    const d = S.cur; if (!d) return;
+    const { data, error } = await sb.storage.from('documents').createSignedUrl(d.file_path, 60, { download: d.file_name });
+    if (error) return fail(error);
+    sb.rpc('increment_download', { doc: id }); location.href = data.signedUrl;
+  },
+  async preview() {
+    const d = S.cur, { data, error } = await sb.storage.from('documents').createSignedUrl(d.file_path, 3600);
+    if (error) return fail(error);
+    $('#prev').innerHTML = d.file_type === 'pdf' ? `<iframe class="prev" src="${esc(data.signedUrl)}" title="Xem trước"></iframe>` : `<img class="prev" src="${esc(data.signedUrl)}" alt="${esc(d.title)}">`;
+  },
+  async fav(id, v) {
+    if (!S.user) return need();
+    const { error } = v === '1' ? await sb.from('favorites').delete().eq('document_id', id).eq('user_id', S.user.id) : await sb.from('favorites').insert({ document_id: id, user_id: S.user.id });
+    if (error) return fail(error); toast(v === '1' ? 'Đã bỏ lưu' : 'Đã lưu vào yêu thích'); route();
+  },
+  async rate(id, v) {
+    if (!S.user) return need();
+    const { error } = await sb.from('ratings').upsert({ document_id: id, user_id: S.user.id, stars: +v });
+    if (error) return fail(error); toast('Đã gửi đánh giá'); route();
+  },
+  async report(id) {
+    if (!S.user) return need();
+    const reason = (prompt('Lý do báo cáo tài liệu này (5–500 ký tự):') || '').trim();
+    if (!reason) return;
+    if (reason.length < 5) return toast('Lý do quá ngắn', true);
+    const { error } = await sb.from('reports').insert({ document_id: id, user_id: S.user.id, reason: reason.slice(0, 500) });
+    error ? fail(error) : toast('Đã gửi báo cáo, cảm ơn bạn');
+  },
+  async delcmt(id, v, el) {
+    if (!confirm('Xóa bình luận này?')) return;
+    const { error } = await sb.from('comments').delete().eq('id', id); if (error) return fail(error);
+    if (el.dataset.admin) await logA('Xóa bình luận', id); toast('Đã xóa bình luận'); route();
+  },
+  async deldoc(id, path, el) {
+    if (!confirm('Xóa vĩnh viễn tài liệu này? Không thể hoàn tác.')) return;
+    const { error } = await sb.from('documents').delete().eq('id', id); if (error) return fail(error);
+    await sb.storage.from('documents').remove([path]);
+    if (isAdmin()) await logA('Xóa tài liệu', id);
+    toast('Đã xóa tài liệu'); location.hash = el.dataset.admin ? '#/admin/docs' : '#/docs'; route();
+  },
+  async status(id, v) { const { error } = await sb.from('documents').update({ status: v }).eq('id', id); if (error) return fail(error); await logA(v === 'hidden' ? 'Ẩn tài liệu' : 'Duyệt tài liệu', id); toast('Đã cập nhật'); route(); },
+  async role(id, v) { if (!confirm('Đổi vai trò người dùng này thành ' + v + '?')) return; const { error } = await sb.from('profiles').update({ role: v }).eq('id', id); if (error) return fail(error); await logA('Đổi vai trò → ' + v, id); toast('Đã cập nhật'); route(); },
+  async ban(id, v) { if (!confirm(v === '1' ? 'Khóa người dùng này?' : 'Mở khóa người dùng này?')) return; const { error } = await sb.from('profiles').update({ is_banned: v === '1' }).eq('id', id); if (error) return fail(error); await logA(v === '1' ? 'Khóa người dùng' : 'Mở khóa người dùng', id); toast('Đã cập nhật'); route(); },
+  async rephide(id, doc) { await sb.from('documents').update({ status: 'hidden' }).eq('id', doc); await sb.from('reports').update({ status: 'resolved' }).eq('id', id); await logA('Xử lý báo cáo: ẩn tài liệu', doc); toast('Đã ẩn tài liệu'); route(); },
+  async repdone(id) { await sb.from('reports').update({ status: 'resolved' }).eq('id', id); await logA('Xử lý báo cáo: bỏ qua', id); route(); },
+  async delcat(id, name) { if (!confirm('Xóa danh mục “' + name + '”? Tài liệu thuộc danh mục sẽ chuyển thành “Môn khác”.')) return; const { error } = await sb.from('categories').delete().eq('id', id); if (error) return fail(error); S.cats = []; await logA('Xóa danh mục', name); route(); }
+};
+
+const F = {
+  search(f) { location.hash = '#/docs?q=' + encodeURIComponent(f.q.value.trim()); },
+  filter(f) { const u = new URLSearchParams(); for (const k of ['q', 'cat', 'lvl', 'grade', 'sort']) if (f[k].value.trim()) u.set(k, f[k].value.trim()); location.hash = '#/docs?' + u; },
+  async comment(f) { const { error } = await sb.from('comments').insert({ document_id: f.dataset.id, user_id: S.user.id, content: f.c.value.trim() }); if (error) return fail(error); toast('Đã gửi bình luận'); route(); },
+  async login(f) { const { error } = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.pw.value }); if (error) return fail({ message: error.message.includes('Email not confirmed') ? 'Email chưa được xác minh. Hãy kiểm tra hộp thư của bạn.' : 'Email hoặc mật khẩu không đúng.' }); toast('Đăng nhập thành công'); location.hash = '#/'; },
+  async register(f) {
+    const { data, error } = await sb.auth.signUp({ email: f.email.value.trim(), password: f.pw.value, options: { data: { full_name: f.name.value.trim() }, emailRedirectTo: location.origin } });
+    if (error) return fail(error);
+    toast(data.session ? 'Tạo tài khoản thành công' : 'Đã gửi email xác minh. Hãy bấm vào liên kết trong email rồi đăng nhập.'); if (!data.session) location.hash = '#/login';
+  },
+  async forgot(f) { const { error } = await sb.auth.resetPasswordForEmail(f.email.value.trim(), { redirectTo: location.origin }); error ? fail(error) : toast('Nếu email tồn tại, liên kết đặt lại mật khẩu đã được gửi.'); },
+  async reset(f) { const { error } = await sb.auth.updateUser({ password: f.pw.value }); if (error) return fail(error); toast('Đã đổi mật khẩu'); location.hash = '#/'; },
+  async upload(f) {
+    const file = f.file.files[0]; if (!file) return;
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (!EXTS[ext]) return toast('Định dạng tệp không được hỗ trợ', true);
+    if (file.size > MAX) return toast('Tệp vượt quá 20 MB', true);
+    const path = `${S.user.id}/${Date.now()}-${safeName(file.name)}`;
+    const { error: e1 } = await sb.storage.from('documents').upload(path, file, { contentType: EXTS[ext] }); if (e1) return fail(e1);
+    const { data, error: e2 } = await sb.from('documents').insert({ user_id: S.user.id, title: f.title.value.trim(), description: f.desc.value.trim(), keywords: f.kw.value.trim(), category_id: +f.cat.value, level: f.lvl.value, grade: f.grade.value.trim(), file_path: path, file_name: file.name, file_type: ext === 'jpeg' ? 'jpg' : ext, file_size: file.size }).select('id').single();
+    if (e2) { await sb.storage.from('documents').remove([path]); return fail(e2); }
+    toast('Đăng tài liệu thành công'); location.hash = '#/doc/' + data.id;
+  },
+  async profile(f) {
+    const upd = { full_name: f.name.value.trim(), school: f.school.value.trim() }, file = f.ava.files[0];
+    if (file) {
+      if (file.size > 2097152) return toast('Ảnh đại diện tối đa 2 MB', true);
+      const path = `${S.user.id}/avatar-${Date.now()}.${file.name.split('.').pop().toLowerCase()}`;
+      const { error } = await sb.storage.from('avatars').upload(path, file, { contentType: file.type }); if (error) return fail(error);
+      upd.avatar_url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+    }
+    const { error } = await sb.from('profiles').update(upd).eq('id', S.user.id); if (error) return fail(error);
+    await loadSession(); toast('Đã lưu hồ sơ'); route();
+  },
+  async cat(f) { const { error } = await sb.from('categories').insert({ name: f.name.value.trim(), sort: S.cats.length + 1 }); if (error) return fail(error); S.cats = []; await logA('Thêm danh mục', f.name.value); route(); }
+};
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-act]'); if (!t || !A[t.dataset.act]) return;
+  t.disabled = true; try { await A[t.dataset.act](t.dataset.id, t.dataset.v, t); } catch (x) { fail(x); } t.disabled = false;
+});
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('[data-form]'); if (!f || !F[f.dataset.form]) return;
+  e.preventDefault(); const b = f.querySelector('button'); if (b) b.disabled = true;
+  try { await F[f.dataset.form](f); } catch (x) { fail(x); } if (b) b.disabled = false;
+});
+
+sb.auth.onAuthStateChange(async (ev) => {
+  if (ev === 'PASSWORD_RECOVERY') { await loadSession(); location.hash = '#/reset'; return; }
+  if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') { const old = S.user?.id; await loadSession(); if (old !== S.user?.id) route(); }
+});
+window.addEventListener('hashchange', route);
+window.addEventListener('error', e => { if (!$('#view').innerHTML.trim()) view('<div class="auth glass card"><h2>Lỗi khởi động</h2><p class="mut">' + esc(e.message) + '</p></div>'); });
+loadSession().catch(e => toast('Không kết nối được Supabase: ' + e.message, true)).then(route);
+})();
+
+</script>
 </body>
 </html>
