@@ -1,0 +1,127 @@
+from pathlib import Path
+
+html = r'''<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Teacher Hub — Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#090d1b;--panel:#111a30;--panel2:#17223c;--line:#273653;--text:#edf2ff;--muted:#9eacc8;--a:#8b5cf6;--b:#38bdf8;--red:#fb7185;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#29205a 0,transparent 38%),radial-gradient(ellipse at 100% 20%,#123b57 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(120deg,var(--a),#4f46e5);color:white;font-weight:650}button.secondary{background:#263653}button.danger{background:#9f2944}button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1200px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-size:23px;font-weight:800}.brand span{color:#a78bfa}.muted{color:var(--muted)}.panel{background:#111a30eF;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 50px #0003}
+.login{max-width:440px;margin:8vh auto}.login h1{margin-top:0}.field{display:grid;gap:7px;margin:14px 0}.field input{width:100%;background:#0b1326;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px}.msg{margin-top:12px;color:#fda4af;white-space:pre-wrap}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.nav button{background:#1a2742}.nav button.active{background:linear-gradient(120deg,var(--a),#4f46e5)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{background:#17223c;border:1px solid var(--line);padding:16px;border-radius:14px}.stat strong{display:block;font-size:26px}.stat small{color:var(--muted)}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#b9c6df;font-size:13px}td{max-width:360px;overflow-wrap:anywhere}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{font-size:12px;padding:7px 9px}.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#243654;color:#cbd5e1;font-size:12px}.ok{color:var(--green)}.err{color:#fda4af}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.toolbar input{max-width:300px;background:#0b1326;border:1px solid var(--line);padding:10px;border-radius:9px;color:white}.hidden{display:none!important}
+@media(max-width:760px){.wrap{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">TEACHER <span>HUB</span> <small class="muted">/ ADMIN</small></div><div id="account" class="muted"></div></header>
+  <section id="loginView" class="panel login">
+    <h1>Đăng nhập quản trị</h1><p class="muted">Sử dụng tài khoản Teacher Hub có vai trò admin.</p>
+    <div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Email tài khoản"></div>
+    <div class="field"><label>Mật khẩu</label><input id="password" type="password" autocomplete="current-password" placeholder="Mật khẩu"></div>
+    <button id="loginBtn">Đăng nhập</button><div id="loginMsg" class="msg"></div>
+  </section>
+  <section id="deniedView" class="panel login hidden"><h1>Không có quyền truy cập</h1><p id="deniedMsg" class="muted">Tài khoản hiện tại không có vai trò admin hoặc không thể xác minh hồ sơ quản trị.</p><button id="backLogin" class="secondary">Quay lại đăng nhập</button></section>
+  <main id="app" class="hidden">
+    <div class="toolbar"><div><strong id="adminLabel">Admin</strong><div class="muted">Quản lý nội dung Teacher Hub</div></div><button id="logoutBtn" class="secondary">Đăng xuất</button></div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="overview">Tổng quan</button><button data-page="documents">Tài liệu</button><button data-page="users">Người dùng</button><button data-page="comments">Bình luận</button><button data-page="reports">Báo cáo</button>
+    </nav>
+    <section id="page-overview" class="page">
+      <div class="stats"><div class="stat"><strong id="nDocs">—</strong><small>Tài liệu</small></div><div class="stat"><strong id="nUsers">—</strong><small>Người dùng</small></div><div class="stat"><strong id="nComments">—</strong><small>Bình luận</small></div><div class="stat"><strong id="nReports">—</strong><small>Báo cáo đang mở</small></div></div>
+      <div class="panel"><h2>Trạng thái hệ thống</h2><p id="systemStatus" class="muted">Đang kiểm tra dữ liệu…</p><button id="refreshBtn">Làm mới dữ liệu</button></div>
+    </section>
+    <section id="page-documents" class="page hidden panel"><div class="toolbar"><h2>Tài liệu</h2><input id="docSearch" placeholder="Tìm tài liệu…"></div><div class="tablewrap"><table><thead><tr><th>Tiêu đề</th><th>Lớp / Môn</th><th>Trạng thái</th><th>Lượt tải</th><th>Thao tác</th></tr></thead><tbody id="docsBody"></tbody></table></div></section>
+    <section id="page-users" class="page hidden panel"><div class="toolbar"><h2>Người dùng</h2><input id="userSearch" placeholder="Tìm người dùng…"></div><div class="tablewrap"><table><thead><tr><th>Họ tên</th><th>ID</th><th>Vai trò</th></tr></thead><tbody id="usersBody"></tbody></table></div></section>
+    <section id="page-comments" class="page hidden panel"><h2>Bình luận</h2><div class="tablewrap"><table><thead><tr><th>Nội dung</th><th>Người dùng</th><th>Tài liệu</th><th>Thao tác</th></tr></thead><tbody id="commentsBody"></tbody></table></div></section>
+    <section id="page-reports" class="page hidden panel"><h2>Báo cáo</h2><div class="tablewrap"><table><thead><tr><th>Lý do</th><th>Tài liệu</th><th>Người gửi</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="reportsBody"></tbody></table></div></section>
+    <div id="globalMsg" class="msg"></div>
+  </main>
+</div>
+<script type="module">
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+const $=id=>document.getElementById(id);
+const {createClient}=window.supabase;
+const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let adminUser=null, docs=[], users=[], comments=[], reports=[];
+function show(id){['loginView','deniedView','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function message(id,msg,ok=false){$(id).textContent=msg||'';$(id).className=ok?'msg ok':'msg';}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function verifyAdmin(){
+  const {data:{session},error}=await supabase.auth.getSession();
+  if(error)throw error;
+  if(!session?.user){show('loginView');return false;}
+  let userResult=await supabase.auth.getUser(session.access_token);
+  if(userResult.error){
+    const refreshed=await supabase.auth.refreshSession();
+    if(refreshed.error||!refreshed.data.session)throw new Error('Phiên đăng nhập hết hạn. Hãy đăng nhập lại.');
+    userResult=await supabase.auth.getUser(refreshed.data.session.access_token);
+    if(userResult.error)throw userResult.error;
+  }
+  adminUser=userResult.data.user;
+  const {data:profile,error:profileError}=await supabase.from('profiles').select('id,full_name,role').eq('id',adminUser.id).maybeSingle();
+  if(profileError)throw new Error('Không đọc được hồ sơ quản trị: '+profileError.message);
+  if(!profile||String(profile.role||'').toLowerCase()!=='admin'){
+    $('deniedMsg').textContent=profile?'Tài khoản hiện tại có vai trò "'+(profile.role||'chưa đặt')+'", không phải admin.':'Không tìm thấy hồ sơ trong bảng profiles.';
+    show('deniedView');return false;
+  }
+  $('adminLabel').textContent=(profile.full_name||adminUser.email||'Admin')+' · ADMIN';
+  $('account').textContent=adminUser.email||'';
+  show('app');await loadAll();return true;
+}
+async function loadAll(){
+  message('globalMsg','Đang tải dữ liệu…',true);
+  const results=await Promise.all([
+    supabase.from('documents').select('id,title,subject,grade,status,downloads,user_id,created_at').order('created_at',{ascending:false}).limit(500),
+    supabase.from('profiles').select('id,full_name,role').limit(500),
+    supabase.from('comments').select('id,content,user_id,document_id,created_at').order('created_at',{ascending:false}).limit(500),
+    supabase.from('reports').select('id,document_id,user_id,reason,status,created_at').order('created_at',{ascending:false}).limit(500)
+  ]);
+  const names=['documents','profiles','comments','reports'];
+  for(let i=0;i<results.length;i++)if(results[i].error)throw new Error('Lỗi tải '+names[i]+': '+results[i].error.message);
+  [docs,users,comments,reports]=results.map(r=>r.data||[]);
+  render();message('globalMsg','Đã cập nhật dữ liệu.',true);
+}
+function render(){
+  $('nDocs').textContent=docs.length;$('nUsers').textContent=users.length;$('nComments').textContent=comments.length;$('nReports').textContent=reports.filter(x=>x.status==='open').length;
+  $('systemStatus').textContent=`Kết nối Supabase thành công. Đọc được ${docs.length} tài liệu, ${users.length} hồ sơ, ${comments.length} bình luận và ${reports.length} báo cáo.`;
+  renderDocs();renderUsers();renderComments();renderReports();
+}
+function renderDocs(){
+ const q=$('docSearch').value.toLowerCase();
+ $('docsBody').innerHTML=docs.filter(d=>(d.title||'').toLowerCase().includes(q)).map(d=>`<tr><td><b>${esc(d.title)}</b><br><small class="muted">${esc(d.id)}</small></td><td>${esc(d.grade)}<br>${esc(d.subject)}</td><td><span class="tag">${esc(d.status)}</span></td><td>${Number(d.downloads)||0}</td><td><div class="actions"><button class="secondary" data-doc="${d.id}" data-status="${d.status==='published'?'hidden':'published'}">${d.status==='published'?'Ẩn':'Hiện'}</button><button class="danger" data-delete-doc="${d.id}">Xóa</button></div></td></tr>`).join('')||'<tr><td colspan="5">Không có tài liệu.</td></tr>';
+}
+function renderUsers(){$('usersBody').innerHTML=users.filter(u=>(u.full_name||'').toLowerCase().includes($('userSearch').value.toLowerCase())).map(u=>`<tr><td>${esc(u.full_name||'Chưa có tên')}</td><td><small>${esc(u.id)}</small></td><td><span class="tag">${esc(u.role||'user')}</span></td></tr>`).join('')||'<tr><td colspan="3">Không có người dùng.</td></tr>'}
+function renderComments(){$('commentsBody').innerHTML=comments.map(c=>`<tr><td>${esc(c.content)}</td><td><small>${esc(c.user_id)}</small></td><td><small>${esc(c.document_id)}</small></td><td><button class="danger" data-delete-comment="${c.id}">Xóa</button></td></tr>`).join('')||'<tr><td colspan="4">Không có bình luận.</td></tr>'}
+function renderReports(){$('reportsBody').innerHTML=reports.map(r=>`<tr><td>${esc(r.reason)}</td><td><small>${esc(r.document_id)}</small></td><td><small>${esc(r.user_id)}</small></td><td><span class="tag">${esc(r.status)}</span></td><td><div class="actions"><button class="secondary" data-report="${r.id}" data-state="reviewed">Đã xem</button><button class="secondary" data-report="${r.id}" data-state="resolved">Đã xử lý</button></div></td></tr>`).join('')||'<tr><td colspan="5">Không có báo cáo.</td></tr>'}
+$('loginBtn').onclick=async()=>{message('loginMsg','Đang đăng nhập…',true);const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){message('loginMsg',error.message);return;}try{await verifyAdmin()}catch(e){message('loginMsg',e.message)}};
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
+$('backLogin').onclick=()=>show('loginView');
+$('logoutBtn').onclick=async()=>{await supabase.auth.signOut();adminUser=null;show('loginView');$('account').textContent=''};
+$('refreshBtn').onclick=()=>loadAll().catch(e=>message('globalMsg',e.message));
+$('docSearch').oninput=renderDocs;$('userSearch').oninput=renderUsers;
+$('nav').onclick=e=>{const b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+b.dataset.page).classList.remove('hidden')};
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ try{
+  if(b.dataset.doc){const {error}=await supabase.from('documents').update({status:b.dataset.status}).eq('id',b.dataset.doc);if(error)throw error;await loadAll();}
+  if(b.dataset.deleteDoc){if(!confirm('Bạn chắc chắn muốn xóa tài liệu này?'))return;const {error}=await supabase.from('documents').delete().eq('id',b.dataset.deleteDoc);if(error)throw error;await loadAll();}
+  if(b.dataset.deleteComment){if(!confirm('Xóa bình luận này?'))return;const {error}=await supabase.from('comments').delete().eq('id',b.dataset.deleteComment);if(error)throw error;await loadAll();}
+  if(b.dataset.report){const {error}=await supabase.from('reports').update({status:b.dataset.state}).eq('id',b.dataset.report);if(error)throw error;await loadAll();}
+ }catch(err){message('globalMsg','Thao tác thất bại: '+err.message)}
+});
+try{await verifyAdmin()}catch(e){show('loginView');message('loginMsg',e.message)}
+supabase.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')show('loginView')});
+</script>
+</body></html>'''
+path = Path("/mnt/data/admin.html")
+path.write_text(html, encoding="utf-8")
+print(f"Đã tạo {path} ({path.stat().st_size:,} bytes)")
